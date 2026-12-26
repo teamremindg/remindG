@@ -3,8 +3,8 @@
    placeholder on the page.
    --------------------------------------------------------------- */
 const CONFIG = {
-  joinUrl: "https://forms.gle/YgUAFAQZVSZcLK367",         // sign-up form link, e.g. "https://forms.gle/..."
-  whatsapp: "",        // digits with country code, e.g. "919876543210"
+  whatsapp: "917087807796",   // RemindG WhatsApp Business number, digits with country code
+  formUrl: "https://forms.gle/YgUAFAQZVSZcLK367",   // Google Form the on-site form sends to
   email: "teamremindg@gmail.com",
   instagram: "https://www.instagram.com/teamremindg?gwpx=MWVhdHJ3OWU3bm95Zg==",       // full links
   youtube: "https://youtube.com/@teamremindg?si=k8BxviFyiSFUfqWM",
@@ -17,10 +17,24 @@ const TEXT = {
   en: {
     title: "RemindG | Government updates, in plain language, on time",
     skip: "Skip to content",
-    nav1: "About us", nav2: "Topics", nav3: "Latest updates",
+    nav1: "About us", nav2: "Topics", nav3: "All alerts",
     h1: "Government updates, in plain language, on time",
     lead: "Reliable information on government schemes and deadlines, straight to your WhatsApp. Completely free.",
-    join: "Join on WhatsApp", joinNote: "One short form, takes 1 minute",
+    join: "Get free alerts on WhatsApp", joinNote: "WhatsApp opens with the message already typed. Just press Send.",
+    langL: "Language:", formLink: "Rather not open WhatsApp? Fill the form here ↓",
+    urgH: "Urgent alerts", latH: "Latest alerts", allA: "See all alerts", updL: "Last updated:",
+    stepsH: "What happens after you join",
+    st1t: "Send the message", st1: "Press the WhatsApp button. The message is already typed, just press Send. Or fill the form alongside.",
+    st2t: "Save our number", st2: "Save 70878 07796 as “RemindG”, otherwise our messages will not reach you.",
+    st3t: "Get the information", st3: "Updates on your topics and important notices, with a warning before the last date. Send STOP any time to end.",
+    chT: "Only want general news?", chA: "Follow our WhatsApp Channel",
+    fH: "Join with the form", fName: "Your name", fNum: "WhatsApp number", fLang: "Language",
+    fTop: "Which topics do you want?", fT1: "Schemes and pensions", fT2: "Documents (Aadhaar, PAN, ration card)", fT3: "Voter list and SIR", fT4: "All important notices",
+    fOk: "I agree to receive messages from RemindG on WhatsApp. My number will not be given to anyone.", fSend: "Join", fDone: "Thank you! We will contact you on WhatsApp soon.",
+    d4t: "Five questions, straight answers", d4: "What is new, who it is for, what to do, the last date and the official link.",
+    back: "← RemindG home", allH: "All alerts", allLead: "Every report we have sent, newest first. Ones whose date has passed are shown faded at the bottom.",
+    joinCta: "Get alerts like these on WhatsApp, completely free.", closed: "Closed", details: "Official link",
+    waMsg: "Hello RemindG, I want to join. Language: English",
     q1: "What is new?", a1: "Scholarship applications are open",
     q2: "Who does it matter to?", a2: "Eligible college students",
     q3: "What should you do?", a3: "Apply online on the NSP portal",
@@ -31,10 +45,10 @@ const TEXT = {
     about1: "RemindG is a citizen initiative. Our aim is simple: nobody should miss a scheme, a new rule, a survey or an application deadline just because they never heard about it.",
     about2: "You choose the topics that matter to you. We follow the official sources, put the news in plain language and tell you while there is still time to act.",
     scope: "We currently cover the Central Government and the Punjab Government, along with announcements from your local area. Other states will follow.",
-    doH: "What we do",
-    d1t: "Government schemes", d1: "Which schemes suit you, who qualifies and how to apply.",
-    d2t: "Deadline alerts", d2: "We remind you before the date passes.",
-    d3t: "Plain language", d3: "In हिंदी, ਪੰਜਾਬੀ and English, without the official jargon.",
+    doH: "What you get",
+    d1t: "Alerts that matter to you", d1: "Schemes, documents, voter lists and other important government notices.",
+    d2t: "A warning before the date", d2: "We remind you with “days left”, so the date is not missed.",
+    d3t: "Three languages, completely free", d3: "In हिंदी, ਪੰਜਾਬੀ and English, without the official jargon.",
     topH: "Topics we cover",
     t1: "Government schemes, subsidies and pensions",
     t2: "Aadhaar, PAN, ration card and other documents",
@@ -63,10 +77,24 @@ const TEXT = {
   pa: {
     title: "RemindG | ਸਰਕਾਰੀ ਜਾਣਕਾਰੀ, ਸੌਖੀ ਭਾਸ਼ਾ, ਸਹੀ ਸਮੇਂ 'ਤੇ",
     skip: "ਸਿੱਧਾ ਜਾਣਕਾਰੀ 'ਤੇ ਜਾਓ",
-    nav1: "ਸਾਡੇ ਬਾਰੇ", nav2: "ਵਿਸ਼ੇ", nav3: "ਤਾਜ਼ਾ ਜਾਣਕਾਰੀ",
+    nav1: "ਸਾਡੇ ਬਾਰੇ", nav2: "ਵਿਸ਼ੇ", nav3: "ਸਾਰੇ ਅਲਰਟ",
     h1: "ਸਰਕਾਰੀ ਜਾਣਕਾਰੀ, ਸੌਖੀ ਭਾਸ਼ਾ, ਸਹੀ ਸਮੇਂ 'ਤੇ",
     lead: "ਸਰਕਾਰੀ ਯੋਜਨਾਵਾਂ ਅਤੇ ਆਖ਼ਰੀ ਤਾਰੀਖ਼ਾਂ ਦੀ ਪੱਕੀ ਜਾਣਕਾਰੀ, ਸਿੱਧੀ ਤੁਹਾਡੇ WhatsApp 'ਤੇ। ਬਿਲਕੁਲ ਮੁਫ਼ਤ।",
-    join: "WhatsApp 'ਤੇ ਜੁੜੋ", joinNote: "ਇੱਕ ਛੋਟਾ ਫ਼ਾਰਮ, 1 ਮਿੰਟ ਲੱਗੇਗਾ",
+    join: "WhatsApp 'ਤੇ ਮੁਫ਼ਤ ਅਲਰਟ ਪਾਓ", joinNote: "WhatsApp ਖੁੱਲ੍ਹੇਗਾ, ਸੁਨੇਹਾ ਪਹਿਲਾਂ ਤੋਂ ਲਿਖਿਆ ਹੋਵੇਗਾ। ਬੱਸ Send ਦਬਾਓ।",
+    langL: "ਭਾਸ਼ਾ:", formLink: "WhatsApp ਨਹੀਂ ਖੋਲ੍ਹਣਾ? ਇੱਥੇ ਹੀ ਫ਼ਾਰਮ ਭਰੋ ↓",
+    urgH: "ਜ਼ਰੂਰੀ ਅਲਰਟ", latH: "ਤਾਜ਼ਾ ਅਲਰਟ", allA: "ਸਾਰੇ ਅਲਰਟ ਵੇਖੋ", updL: "ਆਖ਼ਰੀ ਅੱਪਡੇਟ:",
+    stepsH: "ਜੁੜਨ ਤੋਂ ਬਾਅਦ ਕੀ ਹੋਵੇਗਾ",
+    st1t: "ਸੁਨੇਹਾ ਭੇਜੋ", st1: "WhatsApp ਬਟਨ ਦਬਾਓ। ਸੁਨੇਹਾ ਪਹਿਲਾਂ ਤੋਂ ਲਿਖਿਆ ਹੈ, ਬੱਸ Send ਦਬਾਓ। ਜਾਂ ਨਾਲ ਵਾਲਾ ਫ਼ਾਰਮ ਭਰੋ।",
+    st2t: "ਸਾਡਾ ਨੰਬਰ ਸੇਵ ਕਰੋ", st2: "70878 07796 ਨੂੰ “RemindG” ਨਾਂ ਨਾਲ ਸੇਵ ਕਰੋ, ਤਾਂ ਹੀ ਸਾਡੇ ਸੁਨੇਹੇ ਤੁਹਾਡੇ ਤੱਕ ਪਹੁੰਚਣਗੇ।",
+    st3t: "ਜਾਣਕਾਰੀ ਪਾਓ", st3: "ਤੁਹਾਡੇ ਵਿਸ਼ਿਆਂ ਅਤੇ ਜ਼ਰੂਰੀ ਸੂਚਨਾਵਾਂ ਦੀ ਜਾਣਕਾਰੀ, ਆਖ਼ਰੀ ਤਾਰੀਖ਼ ਤੋਂ ਪਹਿਲਾਂ ਚੇਤਾਵਨੀ ਦੇ ਨਾਲ। STOP ਲਿਖ ਕੇ ਕਦੇ ਵੀ ਬੰਦ ਕਰੋ।",
+    chT: "ਸਿਰਫ਼ ਆਮ ਖ਼ਬਰਾਂ ਚਾਹੀਦੀਆਂ ਹਨ?", chA: "ਸਾਡਾ WhatsApp Channel ਫ਼ਾਲੋ ਕਰੋ",
+    fH: "ਫ਼ਾਰਮ ਨਾਲ ਜੁੜੋ", fName: "ਤੁਹਾਡਾ ਨਾਂ", fNum: "WhatsApp ਨੰਬਰ", fLang: "ਭਾਸ਼ਾ",
+    fTop: "ਕਿਹੜੇ ਵਿਸ਼ਿਆਂ ਦੀ ਜਾਣਕਾਰੀ ਚਾਹੀਦੀ ਹੈ?", fT1: "ਯੋਜਨਾਵਾਂ ਅਤੇ ਪੈਨਸ਼ਨ", fT2: "ਦਸਤਾਵੇਜ਼ (ਆਧਾਰ, PAN, ਰਾਸ਼ਨ ਕਾਰਡ)", fT3: "ਵੋਟਰ ਸੂਚੀ ਅਤੇ SIR", fT4: "ਸਾਰੀਆਂ ਜ਼ਰੂਰੀ ਸੂਚਨਾਵਾਂ",
+    fOk: "ਮੈਂ RemindG ਤੋਂ WhatsApp 'ਤੇ ਸੁਨੇਹੇ ਲੈਣ ਲਈ ਸਹਿਮਤ ਹਾਂ। ਮੇਰਾ ਨੰਬਰ ਕਿਸੇ ਨੂੰ ਨਹੀਂ ਦਿੱਤਾ ਜਾਵੇਗਾ।", fSend: "ਜੁੜੋ", fDone: "ਧੰਨਵਾਦ! ਅਸੀਂ ਜਲਦੀ WhatsApp 'ਤੇ ਸੰਪਰਕ ਕਰਾਂਗੇ।",
+    d4t: "ਪੰਜ ਸਵਾਲ, ਸਿੱਧੇ ਜਵਾਬ", d4: "ਨਵਾਂ ਕੀ ਹੈ, ਕਿਸ ਲਈ, ਕੀ ਕਰਨਾ ਹੈ, ਆਖ਼ਰੀ ਤਾਰੀਖ਼ ਅਤੇ ਸਰਕਾਰੀ ਲਿੰਕ।",
+    back: "← RemindG ਹੋਮ", allH: "ਸਾਰੇ ਅਲਰਟ", allLead: "ਸਾਡੀ ਭੇਜੀ ਹਰ ਰਿਪੋਰਟ, ਸਭ ਤੋਂ ਨਵੀਂ ਸਭ ਤੋਂ ਉੱਪਰ। ਜਿਨ੍ਹਾਂ ਦੀ ਤਾਰੀਖ਼ ਲੰਘ ਗਈ, ਉਹ ਹੇਠਾਂ ਹਲਕੇ ਰੰਗ ਵਿੱਚ।",
+    joinCta: "ਅਜਿਹੇ ਅਲਰਟ ਸਿੱਧੇ WhatsApp 'ਤੇ ਪਾਓ, ਬਿਲਕੁਲ ਮੁਫ਼ਤ।", closed: "ਬੰਦ", details: "ਸਰਕਾਰੀ ਲਿੰਕ",
+    waMsg: "ਸਤ ਸ੍ਰੀ ਅਕਾਲ RemindG, ਮੈਂ ਜੁੜਨਾ ਹੈ। ਭਾਸ਼ਾ: ਪੰਜਾਬੀ",
     q1: "ਨਵਾਂ ਕੀ ਹੈ?", a1: "ਵਜ਼ੀਫ਼ੇ ਲਈ ਅਰਜ਼ੀਆਂ ਖੁੱਲ੍ਹੀਆਂ ਹਨ",
     q2: "ਕਿਸ ਲਈ ਹੈ?", a2: "ਕਾਲਜ ਵਿੱਚ ਪੜ੍ਹਦੇ ਯੋਗ ਵਿਦਿਆਰਥੀ",
     q3: "ਤੁਸੀਂ ਕੀ ਕਰਨਾ ਹੈ?", a3: "NSP ਪੋਰਟਲ 'ਤੇ ਆਨਲਾਈਨ ਅਰਜ਼ੀ ਦਿਓ",
@@ -77,10 +105,10 @@ const TEXT = {
     about1: "RemindG ਇੱਕ ਨਾਗਰਿਕ ਪਹਿਲ ਹੈ। ਸਾਡਾ ਮਕਸਦ ਸਿੱਧਾ ਹੈ: ਕਿਸੇ ਯੋਜਨਾ, ਨਵੇਂ ਨਿਯਮ, ਸਰਵੇ ਜਾਂ ਅਰਜ਼ੀ ਦੀ ਆਖ਼ਰੀ ਤਾਰੀਖ਼ ਸਿਰਫ਼ ਇਸ ਲਈ ਨਾ ਖੁੰਝੇ ਕਿ ਤੁਹਾਨੂੰ ਪਤਾ ਨਹੀਂ ਲੱਗਾ।",
     about2: "ਤੁਸੀਂ ਆਪਣੇ ਕੰਮ ਦੇ ਵਿਸ਼ੇ ਚੁਣਦੇ ਹੋ। ਅਸੀਂ ਸਰਕਾਰੀ ਸਰੋਤ ਵੇਖਦੇ ਹਾਂ, ਗੱਲ ਨੂੰ ਸੌਖੀ ਭਾਸ਼ਾ ਵਿੱਚ ਲਿਖਦੇ ਹਾਂ ਅਤੇ ਸਮਾਂ ਰਹਿੰਦੇ ਤੁਹਾਨੂੰ ਦੱਸਦੇ ਹਾਂ।",
     scope: "ਹਾਲੇ ਕੇਂਦਰ ਸਰਕਾਰ ਅਤੇ ਪੰਜਾਬ ਸਰਕਾਰ ਦੀ ਜਾਣਕਾਰੀ, ਤੁਹਾਡੇ ਇਲਾਕੇ ਦੇ ਐਲਾਨਾਂ ਸਮੇਤ। ਅੱਗੇ ਹੋਰ ਰਾਜ ਵੀ ਜੁੜਨਗੇ।",
-    doH: "ਅਸੀਂ ਕੀ ਕਰਦੇ ਹਾਂ",
-    d1t: "ਸਰਕਾਰੀ ਯੋਜਨਾਵਾਂ", d1: "ਕਿਹੜੀ ਯੋਜਨਾ ਤੁਹਾਡੇ ਕੰਮ ਦੀ ਹੈ, ਕਿਸ ਨੂੰ ਮਿਲੇਗੀ ਅਤੇ ਕਿਵੇਂ ਲਈਏ।",
-    d2t: "ਆਖ਼ਰੀ ਤਾਰੀਖ਼ ਦੀ ਚੇਤਾਵਨੀ", d2: "ਤਾਰੀਖ਼ ਲੰਘਣ ਤੋਂ ਪਹਿਲਾਂ ਅਸੀਂ ਯਾਦ ਕਰਵਾ ਦਿੰਦੇ ਹਾਂ।",
-    d3t: "ਸੌਖੀ ਭਾਸ਼ਾ", d3: "हिंदी, ਪੰਜਾਬੀ ਅਤੇ English ਵਿੱਚ, ਬਿਨਾਂ ਸਰਕਾਰੀ ਉਲਝਣ ਦੇ।",
+    doH: "ਤੁਹਾਨੂੰ ਕੀ ਮਿਲੇਗਾ",
+    d1t: "ਤੁਹਾਡੇ ਕੰਮ ਦੇ ਅਲਰਟ", d1: "ਯੋਜਨਾਵਾਂ, ਦਸਤਾਵੇਜ਼, ਵੋਟਰ ਸੂਚੀ ਅਤੇ ਹੋਰ ਜ਼ਰੂਰੀ ਸਰਕਾਰੀ ਸੂਚਨਾਵਾਂ।",
+    d2t: "ਤਾਰੀਖ਼ ਤੋਂ ਪਹਿਲਾਂ ਚੇਤਾਵਨੀ", d2: "“ਇੰਨੇ ਦਿਨ ਬਾਕੀ” ਨਾਲ ਯਾਦ ਕਰਵਾਉਂਦੇ ਹਾਂ, ਤਾਂ ਜੋ ਤਾਰੀਖ਼ ਨਾ ਖੁੰਝੇ।",
+    d3t: "ਤਿੰਨ ਭਾਸ਼ਾਵਾਂ, ਬਿਲਕੁਲ ਮੁਫ਼ਤ", d3: "हिंदी, ਪੰਜਾਬੀ ਅਤੇ English ਵਿੱਚ, ਬਿਨਾਂ ਸਰਕਾਰੀ ਉਲਝਣ ਦੇ।",
     topH: "ਕਿਹੜੇ ਵਿਸ਼ਿਆਂ 'ਤੇ ਜਾਣਕਾਰੀ ਮਿਲੇਗੀ",
     t1: "ਸਰਕਾਰੀ ਯੋਜਨਾਵਾਂ, ਸਬਸਿਡੀ ਅਤੇ ਪੈਨਸ਼ਨ",
     t2: "ਆਧਾਰ, PAN, ਰਾਸ਼ਨ ਕਾਰਡ ਅਤੇ ਹੋਰ ਦਸਤਾਵੇਜ਼",
@@ -121,8 +149,17 @@ const DAYS = {
 
 const $$ = s => [...document.querySelectorAll(s)];
 
+/* Report tags, same as the WhatsApp template */
+const TAGS = {
+  hi: { naya: "नया", update: "अपडेट", badhi: "तारीख़ बढ़ी", chetavani: "चेतावनी" },
+  pa: { naya: "ਨਵਾਂ", update: "ਅੱਪਡੇਟ", badhi: "ਤਾਰੀਖ਼ ਵਧੀ", chetavani: "ਚੇਤਾਵਨੀ" },
+  en: { naya: "New", update: "Update", badhi: "Deadline extended", chetavani: "Last chance" }
+};
+const LAST = { hi: "आख़िरी तारीख़", pa: "ਆਖ਼ਰੀ ਤਾਰੀਖ਼", en: "Last date" };
+
 /* Hindi is read from the page itself, so it is only written once. */
-TEXT.hi = { title: document.title };
+TEXT.hi = { title: document.title, urgH: "ज़रूरी अलर्ट", latH: "ताज़ा अलर्ट", closed: "बंद", details: "सरकारी लिंक",
+  fDone: "धन्यवाद! हम जल्द WhatsApp पर संपर्क करेंगे।", waMsg: "नमस्ते RemindG, मुझे जुड़ना है। भाषा: हिंदी" };
 $$("[data-i]").forEach(el => { TEXT.hi[el.dataset.i] ??= el.textContent; });
 
 /* Whole days from today (Indian time) to a YYYY-MM-DD date. */
@@ -153,22 +190,105 @@ function setLang(lang) {
     el.className = "count" + (n < 0 ? " over" : n <= 15 ? " soon" : "");
   });
 
-  document.getElementById("share").href =
-    "https://wa.me/?text=" + encodeURIComponent(`${t.h1}\n${CONFIG.site}/?lang=${lang}`);
+  const share = document.getElementById("share");
+  if (share) share.href = "https://wa.me/?text=" + encodeURIComponent(`${t.h1}\n${CONFIG.site}/?lang=${lang}`);
+
+  /* WhatsApp join: the message is typed for them, in the page's language */
+  const wa = `https://wa.me/${CONFIG.whatsapp}?text=` + encodeURIComponent(t.waMsg);
+  $$("[data-join]").forEach(a => { a.href = wa; a.target = "_blank"; a.rel = "noopener"; a.hidden = false; });
+  const radio = document.querySelector(`#signup input[name=lang][value=${lang}]`);
+  if (radio) radio.checked = true;
+
+  renderAlerts(lang);
+}
+
+const fmtDate = (iso, lang) => { const [y, m, d] = iso.split("-").map(Number); return `${d} ${MONTHS[lang][m - 1]} ${y}`; };
+
+function alertItem(a, lang, full) {
+  const d = DAYS[lang], n = a.date ? daysTo(a.date) : null, over = n !== null && n < 0;
+  const li = document.createElement("li");
+  li.className = "al" + (over ? " over" : "") + (a.tag === "chetavani" && !over ? " hot" : "");
+  li.id = a.id;
+  const tag = document.createElement("span");
+  tag.className = "tag tag-" + a.tag;
+  tag.textContent = over ? TEXT[lang].closed : TAGS[lang][a.tag];
+  const h = document.createElement(full ? "h2" : "h3");
+  const link = document.createElement("a");
+  link.href = full ? a.url : "alerts.html#" + a.id;
+  if (full) { link.target = "_blank"; link.rel = "noopener"; }
+  link.textContent = a.title[lang];
+  h.append(link);
+  const meta = document.createElement("p");
+  meta.className = "al-meta";
+  if (a.date) {
+    const b = document.createElement("b");
+    b.textContent = fmtDate(a.date, lang);
+    meta.append(LAST[lang] + " ", b);
+    const left = document.createElement("span");
+    left.className = "left";
+    left.textContent = n > 0 ? `${n} ${d.left(n)}` : n === 0 ? d.today : d.over;
+    meta.append(left);
+  }
+  li.append(tag, h);
+  if (full) {
+    const p = document.createElement("p");
+    p.className = "al-line"; p.textContent = a.line[lang];
+    const src = document.createElement("p");
+    src.className = "al-src";
+    const s = document.createElement("a");
+    s.href = a.url; s.target = "_blank"; s.rel = "noopener"; s.textContent = a.site;
+    src.append(TEXT[lang].details + ": ", s);
+    li.append(p, meta, src);
+  } else li.append(meta);
+  return li;
+}
+
+function renderAlerts(lang) {
+  if (typeof ALERTS === "undefined") return;
+  $$("[data-updated]").forEach(el => { el.dateTime = ALERTS_UPDATED; el.textContent = fmtDate(ALERTS_UPDATED, lang); });
+  const live = ALERTS.filter(a => !a.hide);
+  const open = a => !a.date || daysTo(a.date) >= 0;
+  const byNew = (x, y) => (y.pin === true) - (x.pin === true) || y.sent.localeCompare(x.sent);
+
+  /* Home page: up to 4 open alerts. Pinned, then last-chance ones by nearest date, then newest. */
+  const urgent = document.getElementById("urgent");
+  if (urgent) {
+    const hot = a => a.tag === "chetavani";
+    const top = live.filter(open).sort((x, y) =>
+      (y.pin === true) - (x.pin === true) || hot(y) - hot(x) ||
+      (hot(x) ? x.date.localeCompare(y.date) : y.sent.localeCompare(x.sent))).slice(0, 4);
+    urgent.replaceChildren(...top.map(a => alertItem(a, lang, false)));
+    const h = document.querySelector("[data-i=urgH]");
+    if (h) h.textContent = top.some(hot) ? TEXT[lang].urgH : TEXT[lang].latH;
+  }
+  /* alerts.html: everything, newest first, closed ones at the bottom */
+  const all = document.getElementById("all");
+  if (all) {
+    const list = [...live.filter(open).sort(byNew), ...live.filter(a => !open(a)).sort(byNew)];
+    all.replaceChildren(...list.map(a => alertItem(a, lang, true)));
+  }
 }
 
 /* Contact details and links from CONFIG */
 const waLink = CONFIG.whatsapp && `https://wa.me/${CONFIG.whatsapp}`;
-const join = CONFIG.joinUrl || waLink;
-if (join) $$("[data-join]").forEach(a => { a.href = join; a.hidden = false; });
+
+/* On-site form. DRAFT: not yet wired to the Google Form (needs its entry ids). */
+const form = document.getElementById("signup");
+if (form) form.addEventListener("submit", e => {
+  e.preventDefault();
+  const done = document.createElement("p");
+  done.className = "done"; done.setAttribute("role", "status");
+  done.textContent = TEXT[document.documentElement.lang].fDone;
+  form.replaceChildren(done);
+});
 
 function linkInto(id, href, text) {
   const a = document.createElement("a");
   a.href = href; a.textContent = text;
   document.getElementById(id).replaceChildren(a);
 }
-if (waLink) linkInto("wa", waLink, "+" + CONFIG.whatsapp.replace(/^91(\d{5})(\d{5})$/, "91 $1 $2"));
-if (CONFIG.email) linkInto("mail", "mailto:" + CONFIG.email, CONFIG.email);
+if (waLink && document.getElementById("wa")) linkInto("wa", waLink, "+" + CONFIG.whatsapp.replace(/^91(\d{5})(\d{5})$/, "91 $1 $2"));
+if (CONFIG.email && document.getElementById("mail")) linkInto("mail", "mailto:" + CONFIG.email, CONFIG.email);
 $$("[data-social]").forEach(a => { if (CONFIG[a.dataset.social]) a.href = CONFIG[a.dataset.social]; });
 
 /* Language: link (?lang=pa) first, then last choice, then Hindi */
