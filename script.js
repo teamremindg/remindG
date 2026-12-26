@@ -28,9 +28,10 @@ const TEXT = {
     st2t: "Save our number", st2: "Save 70878 07796 as “RemindG”, otherwise our messages will not reach you.",
     st3t: "Get the information", st3: "Updates on your topics and important notices, with a warning before the last date. Send STOP any time to end.",
     chT: "Only want general news?", chA: "Follow our WhatsApp Channel",
-    fH: "Join with the form", fName: "Your name", fNum: "WhatsApp number", fLang: "Language",
+    fH: "Join with the form", fName: "Your name", fNum: "WhatsApp number (10 digits)", fLang: "Language",
+    fArea: "Where do you live?", fSrc: "How did you hear about us? (optional)", fErr: "Please choose at least one topic.", fFail: "Could not send. Please press the WhatsApp button instead.",
     fTop: "Which topics do you want?", fT1: "Schemes and pensions", fT2: "Documents (Aadhaar, PAN, ration card)", fT3: "Voter list and SIR", fT4: "All important notices",
-    fOk: "I agree to receive messages from RemindG on WhatsApp. My number will not be given to anyone.", fSend: "Join", fDone: "Thank you! We will contact you on WhatsApp soon.",
+    fOk: "I agree to receive updates from RemindG on WhatsApp. My number will not be shared with anyone. I can reply STOP anytime to unsubscribe.", fSend: "Join", fDone: "Thank you! We will contact you on WhatsApp soon.",
     d4t: "Five questions, straight answers", d4: "What is new, who it is for, what to do, the last date and the official link.",
     back: "← RemindG home", allH: "All alerts", allLead: "Every report we have sent, newest first. Ones whose date has passed are shown faded at the bottom.",
     joinCta: "Get alerts like these on WhatsApp, completely free.", closed: "Closed", details: "Official link",
@@ -88,9 +89,10 @@ const TEXT = {
     st2t: "ਸਾਡਾ ਨੰਬਰ ਸੇਵ ਕਰੋ", st2: "70878 07796 ਨੂੰ “RemindG” ਨਾਂ ਨਾਲ ਸੇਵ ਕਰੋ, ਤਾਂ ਹੀ ਸਾਡੇ ਸੁਨੇਹੇ ਤੁਹਾਡੇ ਤੱਕ ਪਹੁੰਚਣਗੇ।",
     st3t: "ਜਾਣਕਾਰੀ ਪਾਓ", st3: "ਤੁਹਾਡੇ ਵਿਸ਼ਿਆਂ ਅਤੇ ਜ਼ਰੂਰੀ ਸੂਚਨਾਵਾਂ ਦੀ ਜਾਣਕਾਰੀ, ਆਖ਼ਰੀ ਤਾਰੀਖ਼ ਤੋਂ ਪਹਿਲਾਂ ਚੇਤਾਵਨੀ ਦੇ ਨਾਲ। STOP ਲਿਖ ਕੇ ਕਦੇ ਵੀ ਬੰਦ ਕਰੋ।",
     chT: "ਸਿਰਫ਼ ਆਮ ਖ਼ਬਰਾਂ ਚਾਹੀਦੀਆਂ ਹਨ?", chA: "ਸਾਡਾ WhatsApp Channel ਫ਼ਾਲੋ ਕਰੋ",
-    fH: "ਫ਼ਾਰਮ ਨਾਲ ਜੁੜੋ", fName: "ਤੁਹਾਡਾ ਨਾਂ", fNum: "WhatsApp ਨੰਬਰ", fLang: "ਭਾਸ਼ਾ",
+    fH: "ਫ਼ਾਰਮ ਨਾਲ ਜੁੜੋ", fName: "ਤੁਹਾਡਾ ਨਾਂ", fNum: "WhatsApp ਨੰਬਰ (10 ਅੰਕ)", fLang: "ਭਾਸ਼ਾ",
+    fArea: "ਤੁਸੀਂ ਕਿੱਥੇ ਰਹਿੰਦੇ ਹੋ?", fSrc: "ਤੁਹਾਨੂੰ ਸਾਡੇ ਬਾਰੇ ਕਿਵੇਂ ਪਤਾ ਲੱਗਾ? (ਜ਼ਰੂਰੀ ਨਹੀਂ)", fErr: "ਕਿਰਪਾ ਕਰਕੇ ਘੱਟੋ-ਘੱਟ ਇੱਕ ਵਿਸ਼ਾ ਚੁਣੋ।", fFail: "ਭੇਜ ਨਹੀਂ ਸਕੇ। ਕਿਰਪਾ ਕਰਕੇ WhatsApp ਬਟਨ ਦਬਾਓ।",
     fTop: "ਕਿਹੜੇ ਵਿਸ਼ਿਆਂ ਦੀ ਜਾਣਕਾਰੀ ਚਾਹੀਦੀ ਹੈ?", fT1: "ਯੋਜਨਾਵਾਂ ਅਤੇ ਪੈਨਸ਼ਨ", fT2: "ਦਸਤਾਵੇਜ਼ (ਆਧਾਰ, PAN, ਰਾਸ਼ਨ ਕਾਰਡ)", fT3: "ਵੋਟਰ ਸੂਚੀ ਅਤੇ SIR", fT4: "ਸਾਰੀਆਂ ਜ਼ਰੂਰੀ ਸੂਚਨਾਵਾਂ",
-    fOk: "ਮੈਂ RemindG ਤੋਂ WhatsApp 'ਤੇ ਸੁਨੇਹੇ ਲੈਣ ਲਈ ਸਹਿਮਤ ਹਾਂ। ਮੇਰਾ ਨੰਬਰ ਕਿਸੇ ਨੂੰ ਨਹੀਂ ਦਿੱਤਾ ਜਾਵੇਗਾ।", fSend: "ਜੁੜੋ", fDone: "ਧੰਨਵਾਦ! ਅਸੀਂ ਜਲਦੀ WhatsApp 'ਤੇ ਸੰਪਰਕ ਕਰਾਂਗੇ।",
+    fOk: "ਮੈਂ RemindG ਤੋਂ WhatsApp 'ਤੇ ਸੂਚਨਾ ਲੈਣ ਲਈ ਸਹਿਮਤ ਹਾਂ। ਮੇਰਾ ਨੰਬਰ ਕਿਸੇ ਹੋਰ ਨੂੰ ਨਹੀਂ ਦਿੱਤਾ ਜਾਵੇਗਾ। ਮੈਂ ਕਦੇ ਵੀ STOP ਲਿਖ ਕੇ ਬੰਦ ਕਰ ਸਕਦਾ/ਸਕਦੀ ਹਾਂ।", fSend: "ਜੁੜੋ", fDone: "ਧੰਨਵਾਦ! ਅਸੀਂ ਜਲਦੀ WhatsApp 'ਤੇ ਸੰਪਰਕ ਕਰਾਂਗੇ।",
     d4t: "ਪੰਜ ਸਵਾਲ, ਸਿੱਧੇ ਜਵਾਬ", d4: "ਨਵਾਂ ਕੀ ਹੈ, ਕਿਸ ਲਈ, ਕੀ ਕਰਨਾ ਹੈ, ਆਖ਼ਰੀ ਤਾਰੀਖ਼ ਅਤੇ ਸਰਕਾਰੀ ਲਿੰਕ।",
     back: "← RemindG ਹੋਮ", allH: "ਸਾਰੇ ਅਲਰਟ", allLead: "ਸਾਡੀ ਭੇਜੀ ਹਰ ਰਿਪੋਰਟ, ਸਭ ਤੋਂ ਨਵੀਂ ਸਭ ਤੋਂ ਉੱਪਰ। ਜਿਨ੍ਹਾਂ ਦੀ ਤਾਰੀਖ਼ ਲੰਘ ਗਈ, ਉਹ ਹੇਠਾਂ ਹਲਕੇ ਰੰਗ ਵਿੱਚ।",
     joinCta: "ਅਜਿਹੇ ਅਲਰਟ ਸਿੱਧੇ WhatsApp 'ਤੇ ਪਾਓ, ਬਿਲਕੁਲ ਮੁਫ਼ਤ।", closed: "ਬੰਦ", details: "ਸਰਕਾਰੀ ਲਿੰਕ",
@@ -155,11 +157,53 @@ const TAGS = {
   pa: { naya: "ਨਵਾਂ", update: "ਅੱਪਡੇਟ", badhi: "ਤਾਰੀਖ਼ ਵਧੀ", chetavani: "ਚੇਤਾਵਨੀ" },
   en: { naya: "New", update: "Update", badhi: "Deadline extended", chetavani: "Last chance" }
 };
+/* The on-site form sends to the same Google Form (so the Sheet keeps working).
+   If a question or option in the Google Form changes, change it here too.
+   Option text must match the Google Form exactly. */
+const GFORM = {
+  url: "https://docs.google.com/forms/d/e/1FAIpQLSe1Vc5352Pih2KsFzTr_OyWWhF6u7nQrOKIC_yrNdBq8YQpGQ/formResponse",
+  langQ: "entry.1107520266",
+  hi: { pick: "हिंदी", okText: "मैं RemindG से WhatsApp पर सूचना पाने के लिए सहमत हूँ। मेरा नंबर किसी और को नहीं दिया जाएगा। मैं कभी भी STOP लिखकर बंद कर सकता/सकती हूँ।", page: "0,1", name: "entry.1572235835", phone: "entry.1344846803", topics: "entry.326934661", area: "entry.302595441", src: "entry.2015568835", ok: "entry.1903987637",
+    opts: { topics: ["सरकारी योजनाएँ, सब्सिडी, पेंशन", "दस्तावेज़ (आधार, पैन, राशन कार्ड, DL)", "वोटर लिस्ट और चुनाव", "सब कुछ"],
+      area: ["मोहाली (SAS नगर)", "चंडीगढ़", "पंचकूला", "पंजाब में कहीं और", "अन्य राज्य में"],
+      src: ["दोस्त/रिश्तेदार", "WhatsApp ग्रुप", "Instagram", "YouTube", "Facebook", "पर्चा", "अन्य"] } },
+  en: { pick: "English", okText: "I agree to receive updates from RemindG on WhatsApp. My number will not be shared with anyone. I can reply STOP anytime to unsubscribe.", page: "0,2", name: "entry.1861931762", phone: "entry.443911386", topics: "entry.816303519", area: "entry.539569480", src: "entry.1112832381", ok: "entry.809892183",
+    opts: { topics: ["Government Schemes, Subsidies, Pensions", "Documents (Aadhaar, PAN, Ration Card, DL)", "Voter List and Elections", "Everything"],
+      area: ["Mohali (SAS Nagar)", "Chandigarh", "Panchkula", "Elsewhere in Punjab", "Another State"],
+      src: ["Friends/Family", "WhatsApp Group", "Instagram", "YouTube", "Facebook", "Pamphlet", "Other"] } },
+  pa: { pick: "ਪੰਜਾਬੀ", okText: "ਮੈਂ RemindG ਤੋਂ WhatsApp 'ਤੇ ਸੂਚਨਾ ਲੈਣ ਲਈ ਸਹਿਮਤ ਹਾਂ। ਮੇਰਾ ਨੰਬਰ ਕਿਸੇ ਹੋਰ ਨੂੰ ਨਹੀਂ ਦਿੱਤਾ ਜਾਵੇਗਾ। ਮੈਂ ਕਦੇ ਵੀ STOP ਲਿਖ ਕੇ ਬੰਦ ਕਰ ਸਕਦਾ/ਸਕਦੀ ਹਾਂ।", page: "0,3", name: "entry.33723615", phone: "entry.956946350", topics: "entry.1755608736", area: "entry.200756963", src: "entry.1085303422", ok: "entry.1472901750",
+    opts: { topics: ["ਸਰਕਾਰੀ ਯੋਜਨਾਵਾਂ, ਸਬਸਿਡੀ, ਪੈਨਸ਼ਨ", "ਦਸਤਾਵੇਜ਼ (ਆਧਾਰ, ਪੈਨ, ਰਾਸ਼ਨ ਕਾਰਡ, DL)", "ਵੋਟਰ ਸੂਚੀ ਅਤੇ ਚੋਣਾਂ", "ਸਭ ਕੁਝ"],
+      area: ["ਮੋਹਾਲੀ (SAS ਨਗਰ)", "ਚੰਡੀਗੜ੍ਹ", "ਪੰਚਕੂਲਾ", "ਪੰਜਾਬ ਵਿੱਚ ਕਿਤੇ ਹੋਰ", "ਹੋਰ ਰਾਜ ਵਿੱਚ"],
+      src: ["ਦੋਸਤ/ਰਿਸ਼ਤੇਦਾਰ", "WhatsApp ਗਰੁੱਪ", "Instagram", "YouTube", "Facebook", "ਪਰਚਾ", "ਹੋਰ"] } }
+};
+const PICK = { hi: "चुनें", pa: "ਚੁਣੋ", en: "Choose" };
+
+/* Show the form's options in the page language; keeps what was already chosen. */
+function renderFormOpts(lang) {
+  $$("[data-opts]").forEach(box => {
+    const key = box.dataset.opts, list = GFORM[lang].opts[key];
+    if (box.tagName === "SELECT") {
+      const keep = box.value;
+      const first = new Option(PICK[lang], "");
+      box.replaceChildren(first, ...list.map((t, i) => new Option(t, String(i))));
+      box.value = keep;
+    } else {
+      const keep = $$(`[name=${key}]:checked`).map(i => i.value);
+      box.replaceChildren(...list.map((t, i) => {
+        const l = document.createElement("label"), inp = document.createElement("input");
+        l.className = "opt"; inp.type = "checkbox"; inp.name = key; inp.value = String(i);
+        inp.checked = keep.length ? keep.includes(String(i)) : i === list.length - 1;
+        l.append(inp, " " + t); return l;
+      }));
+    }
+  });
+}
+
 const LAST = { hi: "आख़िरी तारीख़", pa: "ਆਖ਼ਰੀ ਤਾਰੀਖ਼", en: "Last date" };
 
 /* Hindi is read from the page itself, so it is only written once. */
 TEXT.hi = { title: document.title, urgH: "ज़रूरी अलर्ट", latH: "ताज़ा अलर्ट", closed: "बंद", details: "सरकारी लिंक",
-  fDone: "धन्यवाद! हम जल्द WhatsApp पर संपर्क करेंगे।", waMsg: "नमस्ते RemindG, मुझे जुड़ना है। भाषा: हिंदी" };
+  fDone: "धन्यवाद! हम जल्द WhatsApp पर संपर्क करेंगे।", fFail: "भेज नहीं पाए। कृपया WhatsApp बटन दबाएँ।", waMsg: "नमस्ते RemindG, मुझे जुड़ना है। भाषा: हिंदी" };
 $$("[data-i]").forEach(el => { TEXT.hi[el.dataset.i] ??= el.textContent; });
 
 /* Whole days from today (Indian time) to a YYYY-MM-DD date. */
@@ -200,6 +244,7 @@ function setLang(lang) {
   if (radio) radio.checked = true;
 
   renderAlerts(lang);
+  if (document.getElementById("signup")) renderFormOpts(lang);
 }
 
 const fmtDate = (iso, lang) => { const [y, m, d] = iso.split("-").map(Number); return `${d} ${MONTHS[lang][m - 1]} ${y}`; };
@@ -272,14 +317,36 @@ function renderAlerts(lang) {
 /* Contact details and links from CONFIG */
 const waLink = CONFIG.whatsapp && `https://wa.me/${CONFIG.whatsapp}`;
 
-/* On-site form. DRAFT: not yet wired to the Google Form (needs its entry ids). */
+/* On-site form: sends to the Google Form in the language the person picked. */
 const form = document.getElementById("signup");
-if (form) form.addEventListener("submit", e => {
+if (form) form.addEventListener("submit", async e => {
   e.preventDefault();
+  const pageLang = document.documentElement.lang, err = form.querySelector(".ferr");
+  const topics = $$("#signup [name=topics]:checked").map(i => +i.value);
+  if (!topics.length) { err.hidden = false; return; }
+  err.hidden = true;
+  const L = form.elements.lang.value, g = GFORM[L], f = form.elements;
+  const body = new URLSearchParams();
+  body.append(GFORM.langQ, g.pick);
+  body.append(g.name, f.name.value.trim());
+  body.append(g.phone, f.phone.value.replace(/\D/g, "").slice(-10));
+  topics.forEach(i => body.append(g.topics, g.opts.topics[i]));
+  body.append(g.area, g.opts.area[+f.area.value]);
+  if (f.src.value !== "") body.append(g.src, g.opts.src[+f.src.value]);
+  body.append(g.ok, g.okText);
+  body.append("pageHistory", g.page);
+  const btn = form.querySelector("button[type=submit]");
+  btn.disabled = true;
   const done = document.createElement("p");
   done.className = "done"; done.setAttribute("role", "status");
-  done.textContent = TEXT[document.documentElement.lang].fDone;
-  form.replaceChildren(done);
+  try {
+    await fetch(GFORM.url, { method: "POST", mode: "no-cors", body });
+    done.textContent = TEXT[pageLang].fDone;
+    form.replaceChildren(done);
+  } catch {
+    btn.disabled = false;
+    err.textContent = TEXT[pageLang].fFail; err.hidden = false;
+  }
 });
 
 function linkInto(id, href, text) {

@@ -184,6 +184,9 @@ footer { background: var(--teal-deep); color: #fff; }
 .signup input[type=tel], .signup input:not([type]) { min-height: 50px; padding: 0 14px; border: 1px solid #9fbab4; border-radius: 10px; font: inherit; }
 .signup fieldset { margin: 0; padding: 0; border: 0; display: flex; flex-wrap: wrap; gap: 4px 18px; }
 .signup legend { padding: 0; margin-bottom: 4px; font-weight: 500; }
+.opts { display: flex; flex-wrap: wrap; gap: 0 18px; }
+.signup select { min-height: 50px; padding: 0 10px; border: 1px solid #9fbab4; border-radius: 10px; font: inherit; background: #fff; }
+.ferr { color: #b3261e; font-weight: 500; }
 .opt { display: flex; align-items: center; gap: 8px; min-height: 40px; }
 .opt input { width: 20px; height: 20px; accent-color: var(--teal); flex: none; }
 .signup > label.consent { display: flex; align-items: flex-start; font-size: 1rem; color: var(--muted); }

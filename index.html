@@ -111,22 +111,20 @@
         </ol>
         <p class="channel"><span data-i="chT">सिर्फ़ आम ख़बरें चाहिए?</span> <a href="https://whatsapp.com/channel/0029VbF6Kjy3wtb4xcmKKJ14" target="_blank" rel="noopener" data-i="chA">हमारा WhatsApp Channel फ़ॉलो करें</a></p>
       </div>
-      <form class="signup" id="signup" action="#" method="post">
+      <form class="signup" id="signup" method="post">
         <h3 data-i="fH">फ़ॉर्म से जुड़ें</h3>
         <label><span data-i="fName">आपका नाम</span><input name="name" autocomplete="name" required></label>
-        <label><span data-i="fNum">WhatsApp नंबर</span><input name="phone" type="tel" inputmode="numeric" autocomplete="tel" placeholder="98765 43210" required></label>
+        <label><span data-i="fNum">WhatsApp नंबर (10 अंक)</span><input name="phone" type="tel" inputmode="numeric" autocomplete="tel" placeholder="98765 43210" pattern="[0-9 ]{10,12}" maxlength="12" required></label>
         <fieldset><legend data-i="fLang">भाषा</legend>
           <label class="opt"><input type="radio" name="lang" value="hi" checked> हिंदी</label>
           <label class="opt"><input type="radio" name="lang" value="pa"> ਪੰਜਾਬੀ</label>
           <label class="opt"><input type="radio" name="lang" value="en"> English</label>
         </fieldset>
-        <fieldset><legend data-i="fTop">किन विषयों पर जानकारी चाहिए?</legend>
-          <label class="opt"><input type="checkbox" name="topic" value="yojana"> <span data-i="fT1">योजनाएँ और पेंशन</span></label>
-          <label class="opt"><input type="checkbox" name="topic" value="docs"> <span data-i="fT2">दस्तावेज़ (आधार, PAN, राशन कार्ड)</span></label>
-          <label class="opt"><input type="checkbox" name="topic" value="voter"> <span data-i="fT3">वोटर सूची और SIR</span></label>
-          <label class="opt"><input type="checkbox" name="topic" value="all" checked> <span data-i="fT4">सभी ज़रूरी सूचनाएँ</span></label>
-        </fieldset>
-        <label class="opt consent"><input type="checkbox" name="ok" required> <span data-i="fOk">मैं RemindG से WhatsApp पर संदेश पाने के लिए सहमत हूँ। मेरा नंबर किसी को नहीं दिया जाएगा।</span></label>
+        <fieldset><legend data-i="fTop">किन विषयों पर जानकारी चाहिए?</legend><div class="opts" data-opts="topics" data-type="checkbox"></div></fieldset>
+        <label><span data-i="fArea">आप कहाँ रहते हैं?</span><select name="area" required data-opts="area"></select></label>
+        <label><span data-i="fSrc">हमारे बारे में कैसे पता चला? (ज़रूरी नहीं)</span><select name="src" data-opts="src"></select></label>
+        <label class="opt consent"><input type="checkbox" name="ok" required> <span data-i="fOk">मैं RemindG से WhatsApp पर सूचना पाने के लिए सहमत हूँ। मेरा नंबर किसी और को नहीं दिया जाएगा। मैं कभी भी STOP लिखकर बंद कर सकता/सकती हूँ।</span></label>
+        <p class="ferr" role="alert" hidden data-i="fErr">कृपया कम से कम एक विषय चुनें।</p>
         <button class="btn btn-orange" type="submit" data-i="fSend">जुड़ें</button>
       </form>
     </div>
