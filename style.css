@@ -193,6 +193,8 @@ footer { background: var(--teal-deep); color: #fff; }
 .consent input { margin-top: 4px; }
 .signup .btn { width: 100%; border: 0; cursor: pointer; font-family: inherit; }
 .done { font-weight: 700; color: var(--teal); }
+.done-box { gap: 10px; }
+.done-box .btn { justify-self: start; border: 0; cursor: pointer; font-family: inherit; }
 
 /* alerts.html */
 .page-head { background: var(--teal); color: #fff; padding-block: 40px 44px; }

@@ -31,7 +31,7 @@ const TEXT = {
     fH: "Join with the form", fName: "Your name", fNum: "WhatsApp number (10 digits)", fLang: "Language",
     fArea: "Where do you live?", fSrc: "How did you hear about us? (optional)", fErr: "Please choose at least one topic.", fFail: "Could not send. Please press the WhatsApp button instead.",
     fTop: "Which topics do you want?", fT1: "Schemes and pensions", fT2: "Documents (Aadhaar, PAN, ration card)", fT3: "Voter list and SIR", fT4: "All important notices",
-    fOk: "I agree to receive updates from RemindG on WhatsApp. My number will not be shared with anyone. I can reply STOP anytime to unsubscribe.", fSend: "Join", fDone: "Thank you! We will contact you on WhatsApp soon.",
+    fOk: "I agree to receive updates from RemindG on WhatsApp. My number will not be shared with anyone. I can reply STOP anytime to unsubscribe.", fSend: "Join", fDone: "Thank you! We will contact you on WhatsApp soon.", fSave: "Meanwhile, save our number 70878 07796 as “RemindG”.", fAgain: "Add someone else too",
     d4t: "Five questions, straight answers", d4: "What is new, who it is for, what to do, the last date and the official link.",
     back: "← RemindG home", allH: "All alerts", allLead: "Every report we have sent, newest first. Ones whose date has passed are shown faded at the bottom.",
     joinCta: "Get alerts like these on WhatsApp, completely free.", closed: "Closed", details: "Official link",
@@ -92,7 +92,7 @@ const TEXT = {
     fH: "ਫ਼ਾਰਮ ਨਾਲ ਜੁੜੋ", fName: "ਤੁਹਾਡਾ ਨਾਂ", fNum: "WhatsApp ਨੰਬਰ (10 ਅੰਕ)", fLang: "ਭਾਸ਼ਾ",
     fArea: "ਤੁਸੀਂ ਕਿੱਥੇ ਰਹਿੰਦੇ ਹੋ?", fSrc: "ਤੁਹਾਨੂੰ ਸਾਡੇ ਬਾਰੇ ਕਿਵੇਂ ਪਤਾ ਲੱਗਾ? (ਜ਼ਰੂਰੀ ਨਹੀਂ)", fErr: "ਕਿਰਪਾ ਕਰਕੇ ਘੱਟੋ-ਘੱਟ ਇੱਕ ਵਿਸ਼ਾ ਚੁਣੋ।", fFail: "ਭੇਜ ਨਹੀਂ ਸਕੇ। ਕਿਰਪਾ ਕਰਕੇ WhatsApp ਬਟਨ ਦਬਾਓ।",
     fTop: "ਕਿਹੜੇ ਵਿਸ਼ਿਆਂ ਦੀ ਜਾਣਕਾਰੀ ਚਾਹੀਦੀ ਹੈ?", fT1: "ਯੋਜਨਾਵਾਂ ਅਤੇ ਪੈਨਸ਼ਨ", fT2: "ਦਸਤਾਵੇਜ਼ (ਆਧਾਰ, PAN, ਰਾਸ਼ਨ ਕਾਰਡ)", fT3: "ਵੋਟਰ ਸੂਚੀ ਅਤੇ SIR", fT4: "ਸਾਰੀਆਂ ਜ਼ਰੂਰੀ ਸੂਚਨਾਵਾਂ",
-    fOk: "ਮੈਂ RemindG ਤੋਂ WhatsApp 'ਤੇ ਸੂਚਨਾ ਲੈਣ ਲਈ ਸਹਿਮਤ ਹਾਂ। ਮੇਰਾ ਨੰਬਰ ਕਿਸੇ ਹੋਰ ਨੂੰ ਨਹੀਂ ਦਿੱਤਾ ਜਾਵੇਗਾ। ਮੈਂ ਕਦੇ ਵੀ STOP ਲਿਖ ਕੇ ਬੰਦ ਕਰ ਸਕਦਾ/ਸਕਦੀ ਹਾਂ।", fSend: "ਜੁੜੋ", fDone: "ਧੰਨਵਾਦ! ਅਸੀਂ ਜਲਦੀ WhatsApp 'ਤੇ ਸੰਪਰਕ ਕਰਾਂਗੇ।",
+    fOk: "ਮੈਂ RemindG ਤੋਂ WhatsApp 'ਤੇ ਸੂਚਨਾ ਲੈਣ ਲਈ ਸਹਿਮਤ ਹਾਂ। ਮੇਰਾ ਨੰਬਰ ਕਿਸੇ ਹੋਰ ਨੂੰ ਨਹੀਂ ਦਿੱਤਾ ਜਾਵੇਗਾ। ਮੈਂ ਕਦੇ ਵੀ STOP ਲਿਖ ਕੇ ਬੰਦ ਕਰ ਸਕਦਾ/ਸਕਦੀ ਹਾਂ।", fSend: "ਜੁੜੋ", fDone: "ਧੰਨਵਾਦ! ਅਸੀਂ ਜਲਦੀ WhatsApp 'ਤੇ ਸੰਪਰਕ ਕਰਾਂਗੇ।", fSave: "ਉਦੋਂ ਤੱਕ ਸਾਡਾ ਨੰਬਰ 70878 07796 “RemindG” ਨਾਂ ਨਾਲ ਸੇਵ ਕਰ ਲਓ।", fAgain: "ਕਿਸੇ ਹੋਰ ਨੂੰ ਵੀ ਜੋੜੋ",
     d4t: "ਪੰਜ ਸਵਾਲ, ਸਿੱਧੇ ਜਵਾਬ", d4: "ਨਵਾਂ ਕੀ ਹੈ, ਕਿਸ ਲਈ, ਕੀ ਕਰਨਾ ਹੈ, ਆਖ਼ਰੀ ਤਾਰੀਖ਼ ਅਤੇ ਸਰਕਾਰੀ ਲਿੰਕ।",
     back: "← RemindG ਹੋਮ", allH: "ਸਾਰੇ ਅਲਰਟ", allLead: "ਸਾਡੀ ਭੇਜੀ ਹਰ ਰਿਪੋਰਟ, ਸਭ ਤੋਂ ਨਵੀਂ ਸਭ ਤੋਂ ਉੱਪਰ। ਜਿਨ੍ਹਾਂ ਦੀ ਤਾਰੀਖ਼ ਲੰਘ ਗਈ, ਉਹ ਹੇਠਾਂ ਹਲਕੇ ਰੰਗ ਵਿੱਚ।",
     joinCta: "ਅਜਿਹੇ ਅਲਰਟ ਸਿੱਧੇ WhatsApp 'ਤੇ ਪਾਓ, ਬਿਲਕੁਲ ਮੁਫ਼ਤ।", closed: "ਬੰਦ", details: "ਸਰਕਾਰੀ ਲਿੰਕ",
@@ -203,7 +203,7 @@ const LAST = { hi: "आख़िरी तारीख़", pa: "ਆਖ਼ਰੀ
 
 /* Hindi is read from the page itself, so it is only written once. */
 TEXT.hi = { title: document.title, urgH: "ज़रूरी अलर्ट", latH: "ताज़ा अलर्ट", closed: "बंद", details: "सरकारी लिंक",
-  fDone: "धन्यवाद! हम जल्द WhatsApp पर संपर्क करेंगे।", fFail: "भेज नहीं पाए। कृपया WhatsApp बटन दबाएँ।", waMsg: "नमस्ते RemindG, मुझे जुड़ना है। भाषा: हिंदी" };
+  fFail: "भेज नहीं पाए। कृपया WhatsApp बटन दबाएँ।", waMsg: "नमस्ते RemindG, मुझे जुड़ना है। भाषा: हिंदी" };
 $$("[data-i]").forEach(el => { TEXT.hi[el.dataset.i] ??= el.textContent; });
 
 /* Whole days from today (Indian time) to a YYYY-MM-DD date. */
@@ -323,7 +323,7 @@ if (form) form.addEventListener("submit", async e => {
   e.preventDefault();
   const pageLang = document.documentElement.lang, err = form.querySelector(".ferr");
   const topics = $$("#signup [name=topics]:checked").map(i => +i.value);
-  if (!topics.length) { err.hidden = false; return; }
+  if (!topics.length) { err.textContent = TEXT[pageLang].fErr; err.hidden = false; return; }
   err.hidden = true;
   const L = form.elements.lang.value, g = GFORM[L], f = form.elements;
   const body = new URLSearchParams();
@@ -337,16 +337,26 @@ if (form) form.addEventListener("submit", async e => {
   body.append("pageHistory", g.page);
   const btn = form.querySelector("button[type=submit]");
   btn.disabled = true;
-  const done = document.createElement("p");
-  done.className = "done"; done.setAttribute("role", "status");
   try {
     await fetch(GFORM.url, { method: "POST", mode: "no-cors", body });
-    done.textContent = TEXT[pageLang].fDone;
-    form.replaceChildren(done);
+    form.reset();
+    renderFormOpts(pageLang);
+    const radio = form.querySelector(`input[name=lang][value=${pageLang}]`);
+    if (radio) radio.checked = true;
+    form.hidden = true;
+    const done = document.getElementById("signupDone");
+    done.hidden = false;
+    done.focus?.();
   } catch {
-    btn.disabled = false;
     err.textContent = TEXT[pageLang].fFail; err.hidden = false;
   }
+  btn.disabled = false;
+});
+const again = document.getElementById("signupAgain");
+if (again) again.addEventListener("click", () => {
+  document.getElementById("signupDone").hidden = true;
+  form.hidden = false;
+  form.elements.name.focus();
 });
 
 function linkInto(id, href, text) {
