@@ -67,7 +67,7 @@ const TEXT = {
     last: "Last date", on: "Date",
     shareT: "Found this useful? Pass it on to family and neighbours.",
     share: "Share on WhatsApp",
-    s1: "When was the last date for the form? Nobody remembers.", s2: "The right information, in time, straight on WhatsApp.", s3: "Remembering dates is no longer your job. It's RemindG's.", sTag: "Last chance", sAl: "Farm tubewell: regularise extra load without approval", sAlD: "Last date 29 December", sNote: "Pictures are illustrative",
+    s1: "When was the last date for the form? Nobody remembers.", s2: "The right information, in time, straight on WhatsApp.", s3: "Remembering dates is no longer your job. It's RemindG's.", sNote: "Pictures are illustrative",
     safe1: "We never ask for an OTP, Aadhaar number or money.", safe2: "A private service, not a government one.",
     l1: "Who has to remember everyone's dates at home? You?", l2: "The government changes something every month. We sort out what matters to you.", l3: "No daily messages. Maybe just one a year, but one that matters to you.",
     shopH: "Our partner shops", shopLead: "You will find the RemindG QR at these shops. They help us bring correct information to people, free of cost.", shopMap: "See on Google Maps",
@@ -132,7 +132,7 @@ const TEXT = {
     last: "ਆਖ਼ਰੀ ਤਾਰੀਖ਼", on: "ਤਾਰੀਖ਼",
     shareT: "ਕੰਮ ਦੀ ਲੱਗੀ? ਪਰਿਵਾਰ ਅਤੇ ਗੁਆਂਢੀਆਂ ਨੂੰ ਅੱਗੇ ਭੇਜੋ।",
     share: "WhatsApp 'ਤੇ ਅੱਗੇ ਭੇਜੋ",
-    s1: "ਫ਼ਾਰਮ ਦੀ ਆਖ਼ਰੀ ਤਾਰੀਖ਼ ਕਦੋਂ ਸੀ? ਕਿਸੇ ਨੂੰ ਯਾਦ ਨਹੀਂ।", s2: "ਸਹੀ ਜਾਣਕਾਰੀ, ਸਮੇਂ ਸਿਰ, ਸਿੱਧੀ WhatsApp 'ਤੇ।", s3: "ਹੁਣ ਤਾਰੀਖ਼ ਯਾਦ ਰੱਖਣਾ ਤੁਹਾਡਾ ਨਹੀਂ, RemindG ਦਾ ਕੰਮ ਹੈ।", sTag: "ਚੇਤਾਵਨੀ", sAl: "ਕਿਸਾਨ ਟਿਊਬਵੈੱਲ: ਬਿਨਾਂ ਮਨਜ਼ੂਰੀ ਵਾਧੂ ਲੋਡ ਨਿਯਮਤ ਕਰਵਾਓ", sAlD: "ਆਖ਼ਰੀ ਤਾਰੀਖ਼ 29 ਦਸੰਬਰ", sNote: "ਤਸਵੀਰਾਂ ਪ੍ਰਤੀਕਾਤਮਕ ਹਨ",
+    s1: "ਫ਼ਾਰਮ ਦੀ ਆਖ਼ਰੀ ਤਾਰੀਖ਼ ਕਦੋਂ ਸੀ? ਕਿਸੇ ਨੂੰ ਯਾਦ ਨਹੀਂ।", s2: "ਸਹੀ ਜਾਣਕਾਰੀ, ਸਮੇਂ ਸਿਰ, ਸਿੱਧੀ WhatsApp 'ਤੇ।", s3: "ਹੁਣ ਤਾਰੀਖ਼ ਯਾਦ ਰੱਖਣਾ ਤੁਹਾਡਾ ਨਹੀਂ, RemindG ਦਾ ਕੰਮ ਹੈ।", sNote: "ਤਸਵੀਰਾਂ ਪ੍ਰਤੀਕਾਤਮਕ ਹਨ",
     safe1: "ਅਸੀਂ OTP, ਆਧਾਰ ਨੰਬਰ ਜਾਂ ਪੈਸੇ ਕਦੇ ਨਹੀਂ ਮੰਗਦੇ।", safe2: "ਨਿੱਜੀ ਸੇਵਾ, ਸਰਕਾਰੀ ਨਹੀਂ।",
     l1: "ਘਰ ਵਿੱਚ ਸਭ ਦੀਆਂ ਤਾਰੀਖ਼ਾਂ ਕਿਸ ਨੂੰ ਯਾਦ ਰੱਖਣੀਆਂ ਪੈਂਦੀਆਂ ਹਨ? ਤੁਹਾਨੂੰ?", l2: "ਸਰਕਾਰ ਹਰ ਮਹੀਨੇ ਕੁਝ ਨਾ ਕੁਝ ਬਦਲਦੀ ਹੈ। ਤੁਹਾਡੇ ਕੰਮ ਦਾ ਕੀ ਹੈ, ਅਸੀਂ ਛਾਂਟ ਕੇ ਦੱਸਦੇ ਹਾਂ।", l3: "ਰੋਜ਼ ਸੁਨੇਹੇ ਨਹੀਂ। ਸਾਲ ਵਿੱਚ ਇੱਕ ਹੀ ਆਵੇ, ਪਰ ਤੁਹਾਡੇ ਕੰਮ ਦਾ।",
     shopH: "ਸਾਡੀਆਂ ਸਾਥੀ ਦੁਕਾਨਾਂ", shopLead: "ਇਹਨਾਂ ਦੁਕਾਨਾਂ 'ਤੇ RemindG ਦਾ QR ਮਿਲਦਾ ਹੈ। ਇਹ ਦੁਕਾਨਾਂ ਮੁਫ਼ਤ ਵਿੱਚ ਲੋਕਾਂ ਤੱਕ ਸਹੀ ਜਾਣਕਾਰੀ ਪਹੁੰਚਾਉਣ ਵਿੱਚ ਸਾਡੀ ਮਦਦ ਕਰਦੀਆਂ ਹਨ।", shopMap: "Google Maps 'ਤੇ ਵੇਖੋ",
@@ -253,6 +253,7 @@ function setLang(lang) {
 
   renderAlerts(lang);
   renderShops(lang);
+  renderSlideAlert(lang);
   fitLines();
   if (document.getElementById("signup")) renderFormOpts(lang);
 }
@@ -344,6 +345,21 @@ function renderShops(lang) {
     }
     return li;
   }));
+}
+
+/* Slide 2 shows the most urgent open alert, so it changes by itself when a date passes. */
+function renderSlideAlert(lang) {
+  const box = document.getElementById("slideAlert");
+  if (!box || typeof ALERTS === "undefined") return;
+  const open = ALERTS.filter(a => !a.hide && (!a.date || daysTo(a.date) >= 0));
+  const hot = open.filter(a => a.tag === "chetavani" && a.date).sort((x, y) => x.date.localeCompare(y.date));
+  const a = hot[0] || open.sort((x, y) => y.sent.localeCompare(x.sent))[0];
+  box.hidden = !a;
+  if (!a) return;
+  const [tag, title, when] = box.children;
+  tag.className = "tag tag-" + a.tag; tag.textContent = TAGS[lang][a.tag];
+  title.textContent = a.title[lang] || a.title.hi;
+  when.textContent = a.date ? `${LAST[lang]}: ${fmtDate(a.date, lang)}` : "";
 }
 
 /* Contact details and links from CONFIG */
