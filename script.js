@@ -46,7 +46,7 @@ const TEXT = {
     about1: "RemindG is a citizen initiative. Our aim is simple: nobody should miss a scheme, a new rule, a survey or an application deadline just because they never heard about it.",
     about2: "You choose the topics that matter to you. We follow the official sources, put the news in plain language and tell you while there is still time to act.",
     fq: "“I had a government form to fill. The first time I went, it hadn't opened yet. The second time, it had already closed. That's when I thought: someone should remind people of these dates. So I started RemindG.”",
-    frole: "Founder, RemindG",
+    frole: "Founder of RemindG",
     fname: "Tejinder Singh",
     fcity: "Mohali",
     scope: "We currently cover the Central Government and the Punjab Government, along with announcements from your local area. Other states will follow.",
