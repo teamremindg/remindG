@@ -67,6 +67,8 @@ const TEXT = {
     last: "Last date", on: "Date",
     shareT: "Found this useful? Pass it on to family and neighbours.",
     share: "Share on WhatsApp",
+    l1: "Who has to remember everyone's dates at home? You?", l2: "The government changes something every month. We sort out what matters to you.", l3: "No daily messages. Maybe just one a year, but one that matters to you.",
+    shopH: "Our partner shops", shopLead: "You will find the RemindG QR at these shops. They help us bring correct information to people, free of cost.", shopMap: "See on Google Maps",
     trustH: "Why trust us",
     r1: "Information only from official sources, with the link in every report.",
     r2: "Your number is never given to anyone.",
@@ -128,6 +130,8 @@ const TEXT = {
     last: "ਆਖ਼ਰੀ ਤਾਰੀਖ਼", on: "ਤਾਰੀਖ਼",
     shareT: "ਕੰਮ ਦੀ ਲੱਗੀ? ਪਰਿਵਾਰ ਅਤੇ ਗੁਆਂਢੀਆਂ ਨੂੰ ਅੱਗੇ ਭੇਜੋ।",
     share: "WhatsApp 'ਤੇ ਅੱਗੇ ਭੇਜੋ",
+    l1: "ਘਰ ਵਿੱਚ ਸਭ ਦੀਆਂ ਤਾਰੀਖ਼ਾਂ ਕਿਸ ਨੂੰ ਯਾਦ ਰੱਖਣੀਆਂ ਪੈਂਦੀਆਂ ਹਨ? ਤੁਹਾਨੂੰ?", l2: "ਸਰਕਾਰ ਹਰ ਮਹੀਨੇ ਕੁਝ ਨਾ ਕੁਝ ਬਦਲਦੀ ਹੈ। ਤੁਹਾਡੇ ਕੰਮ ਦਾ ਕੀ ਹੈ, ਅਸੀਂ ਛਾਂਟ ਕੇ ਦੱਸਦੇ ਹਾਂ।", l3: "ਰੋਜ਼ ਸੁਨੇਹੇ ਨਹੀਂ। ਸਾਲ ਵਿੱਚ ਇੱਕ ਹੀ ਆਵੇ, ਪਰ ਤੁਹਾਡੇ ਕੰਮ ਦਾ।",
+    shopH: "ਸਾਡੀਆਂ ਸਾਥੀ ਦੁਕਾਨਾਂ", shopLead: "ਇਹਨਾਂ ਦੁਕਾਨਾਂ 'ਤੇ RemindG ਦਾ QR ਮਿਲਦਾ ਹੈ। ਇਹ ਦੁਕਾਨਾਂ ਮੁਫ਼ਤ ਵਿੱਚ ਲੋਕਾਂ ਤੱਕ ਸਹੀ ਜਾਣਕਾਰੀ ਪਹੁੰਚਾਉਣ ਵਿੱਚ ਸਾਡੀ ਮਦਦ ਕਰਦੀਆਂ ਹਨ।", shopMap: "Google Maps 'ਤੇ ਵੇਖੋ",
     trustH: "ਭਰੋਸਾ ਕਿਉਂ ਕਰੀਏ",
     r1: "ਸਿਰਫ਼ ਸਰਕਾਰੀ ਸਰੋਤਾਂ ਤੋਂ ਜਾਣਕਾਰੀ, ਹਰ ਰਿਪੋਰਟ ਵਿੱਚ ਲਿੰਕ।",
     r2: "ਤੁਹਾਡਾ ਨੰਬਰ ਕਿਸੇ ਨੂੰ ਨਹੀਂ ਦਿੱਤਾ ਜਾਂਦਾ।",
@@ -203,7 +207,7 @@ const LAST = { hi: "आख़िरी तारीख़", pa: "ਆਖ਼ਰੀ
 
 /* Hindi is read from the page itself, so it is only written once. */
 TEXT.hi = { title: document.title, urgH: "ज़रूरी अलर्ट", latH: "ताज़ा अलर्ट", closed: "बंद", details: "सरकारी लिंक",
-  fFail: "भेज नहीं पाए। कृपया WhatsApp बटन दबाएँ।", waMsg: "नमस्ते RemindG, मुझे जुड़ना है। भाषा: हिंदी" };
+  fFail: "भेज नहीं पाए। कृपया WhatsApp बटन दबाएँ।", shopMap: "Google Maps पर देखें", waMsg: "नमस्ते RemindG, मुझे जुड़ना है। भाषा: हिंदी" };
 $$("[data-i]").forEach(el => { TEXT.hi[el.dataset.i] ??= el.textContent; });
 
 /* Whole days from today (Indian time) to a YYYY-MM-DD date. */
@@ -244,6 +248,8 @@ function setLang(lang) {
   if (radio) radio.checked = true;
 
   renderAlerts(lang);
+  renderShops(lang);
+  fitLines();
   if (document.getElementById("signup")) renderFormOpts(lang);
 }
 
@@ -314,6 +320,28 @@ function renderAlerts(lang) {
   }
 }
 
+/* Partner shops (shops.js). The section shows only when there is at least one real shop. */
+function renderShops(lang) {
+  const box = document.getElementById("shops"), list = document.getElementById("shopList");
+  if (!box || !list || typeof SHOPS === "undefined") return;
+  const live = SHOPS.filter(x => !x.hide && x.name);
+  box.hidden = !live.length;
+  list.replaceChildren(...live.map(x => {
+    const li = document.createElement("li"), h = document.createElement("h3"), p = document.createElement("p");
+    h.textContent = x.name;
+    p.textContent = [x.trade?.[lang] || x.trade?.hi, x.place].filter(Boolean).join(" · ");
+    li.append(h, p);
+    if (x.maps) {
+      const a = document.createElement("a");
+      a.href = x.maps; a.target = "_blank"; a.rel = "noopener";
+      a.innerHTML = '<svg class="ic" aria-hidden="true"><use href="#i-pin"/></svg>';
+      a.append(TEXT[lang].shopMap);
+      li.append(a);
+    }
+    return li;
+  }));
+}
+
 /* Contact details and links from CONFIG */
 const waLink = CONFIG.whatsapp && `https://wa.me/${CONFIG.whatsapp}`;
 
@@ -344,6 +372,7 @@ if (form) form.addEventListener("submit", async e => {
     const radio = form.querySelector(`input[name=lang][value=${pageLang}]`);
     if (radio) radio.checked = true;
     form.hidden = true;
+    track("form-sent");
     const done = document.getElementById("signupDone");
     done.hidden = false;
     done.focus?.();
@@ -368,6 +397,72 @@ if (waLink && document.getElementById("wa")) linkInto("wa", waLink, "+" + CONFIG
 if (CONFIG.email && document.getElementById("mail")) linkInto("mail", "mailto:" + CONFIG.email, CONFIG.email);
 $$("[data-social]").forEach(a => { if (CONFIG[a.dataset.social]) a.href = CONFIG[a.dataset.social]; });
 
+/* Private counter (GoatCounter: no cookies, no names or numbers). Counts visits, taps and sticker scans.
+   Sticker QR links look like remindg.com/?lang=hi&s=01 (s = shop number, 00 = sample sticker). */
+const gcQueue = [];
+let gcViewSent = false, firstLine = 0;
+const params = new URLSearchParams(location.search);
+let shop = /^\d{2}$/.test(params.get("s") ?? "") ? params.get("s") : null;
+try { if (shop) sessionStorage.setItem("shop", shop); else shop = sessionStorage.getItem("shop"); } catch {}
+function track(name) {
+  gcQueue.push(name);
+  if (shop && /^(tap|form)-/.test(name)) gcQueue.push(`qr-${shop}-${name}`);
+  gcFlush();
+}
+function gcFlush() {
+  const gc = window.goatcounter;
+  if (!gc || typeof gc.count !== "function") return;
+  try {
+    if (!gcViewSent) { gcViewSent = true; gc.count({ path: location.pathname }); }
+    while (gcQueue.length) gc.count({ path: gcQueue.shift(), event: true });
+  } catch {}
+}
+document.getElementById("gcjs")?.addEventListener("load", gcFlush);
+
+/* Three lines at the top of the home page: random order, the middle one is big,
+   it moves on every 5 seconds, and tapping a faded line brings it to the middle. */
+const lineBox = document.getElementById("lines");
+let lineEls = [], lineMid = 1, lineTimer = null;
+function placeLines() {
+  lineEls.forEach((el, i) => {
+    const mid = i === lineMid;
+    el.classList.toggle("mid", mid);
+    el.style.order = (i - lineMid + 4) % 3;
+    el.setAttribute("aria-current", mid ? "true" : "false");
+  });
+}
+function fitLines() {
+  if (!lineBox || !lineEls.length) return;
+  const keep = lineMid;
+  lineBox.style.minHeight = "";
+  let h = 0;
+  for (let m = 0; m < 3; m++) { lineMid = m; placeLines(); h = Math.max(h, lineBox.offsetHeight); }
+  lineMid = keep; placeLines();
+  lineBox.style.minHeight = h + "px";
+}
+function showLine(i) {
+  lineMid = i; placeLines();
+  if (!matchMedia("(prefers-reduced-motion: reduce)").matches)
+    lineBox.animate([{ opacity: .35 }, { opacity: 1 }], { duration: 450, easing: "ease-out" });
+}
+function startLines() {
+  clearInterval(lineTimer);
+  lineTimer = setInterval(() => { if (!document.hidden) showLine((lineMid + 1) % 3); }, 5000);
+}
+if (lineBox) {
+  lineEls = [...lineBox.children];
+  for (let i = lineEls.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [lineEls[i], lineEls[j]] = [lineEls[j], lineEls[i]]; }
+  firstLine = lineEls[1].dataset.n;
+  lineEls.forEach((el, i) => el.addEventListener("click", () => {
+    if (i === lineMid) return;
+    track("line-tap-" + el.dataset.n);
+    showLine(i); startLines();
+  }));
+  placeLines(); startLines();
+  let rs; addEventListener("resize", () => { clearTimeout(rs); rs = setTimeout(fitLines, 200); });
+  document.fonts?.ready.then(fitLines);
+}
+
 /* Language: link (?lang=pa) first, then last choice, then Hindi */
 let saved = null;
 try { saved = localStorage.getItem("lang"); } catch {}
@@ -377,3 +472,16 @@ $$("[data-lang]").forEach(b => b.addEventListener("click", () => {
   setLang(b.dataset.lang);
   try { localStorage.setItem("lang", b.dataset.lang); } catch {}
 }));
+
+/* What gets counted */
+if (lineBox) track("line-first-" + firstLine);
+if (/^\d{2}$/.test(params.get("s") ?? "")) {
+  try { if (!sessionStorage.getItem("qrSeen")) { sessionStorage.setItem("qrSeen", "1"); gcQueue.push(`qr-${shop}-${params.get("lang") || "x"}`); } } catch {}
+}
+$$("[data-join]").forEach(a => a.addEventListener("click", () => track(firstLine ? `tap-whatsapp-line-${firstLine}` : "tap-whatsapp")));
+const tapNames = { ".form-link": "tap-formlink", "#share": "tap-share", ".channel a": "tap-channel", ".all-link": "tap-all-alerts", ".shop-list a": "tap-shop-map" };
+document.addEventListener("click", e => {
+  for (const [sel, name] of Object.entries(tapNames)) if (e.target.closest(sel)) track(name);
+  const lb = e.target.closest("[data-lang]"); if (lb) track("lang-" + lb.dataset.lang);
+});
+gcFlush();
