@@ -422,13 +422,14 @@ document.getElementById("gcjs")?.addEventListener("load", gcFlush);
 /* Three lines at the top of the home page: random order, the middle one is big,
    it moves on every 5 seconds, and tapping a faded line brings it to the middle. */
 const lineBox = document.getElementById("lines");
-let lineEls = [], lineMid = 1, lineTimer = null;
+let lineEls = [], lineDots = [], lineMid = 1, lineTimer = null;
 function placeLines() {
   lineEls.forEach((el, i) => {
     const mid = i === lineMid;
     el.classList.toggle("mid", mid);
     el.style.order = (i - lineMid + 4) % 3;
     el.setAttribute("aria-current", mid ? "true" : "false");
+    if (lineDots[i]) lineDots[i].classList.toggle("on", mid);
   });
 }
 function fitLines() {
@@ -453,6 +454,10 @@ if (lineBox) {
   lineEls = [...lineBox.children];
   for (let i = lineEls.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [lineEls[i], lineEls[j]] = [lineEls[j], lineEls[i]]; }
   firstLine = lineEls[1].dataset.n;
+  const dots = document.createElement("div");
+  dots.className = "line-dots"; dots.setAttribute("aria-hidden", "true");
+  lineDots = lineEls.map(() => dots.appendChild(document.createElement("span")));
+  lineBox.after(dots);
   lineEls.forEach((el, i) => el.addEventListener("click", () => {
     if (i === lineMid) return;
     track("line-tap-" + el.dataset.n);
