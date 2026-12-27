@@ -18,7 +18,7 @@ const TEXT = {
     title: "RemindG | Government updates, in plain language, on time",
     skip: "Skip to content",
     nav1: "About us", nav2: "Topics", nav3: "All alerts",
-    h1: "Govt schemes & dates, explained in plain language, on your WhatsApp before the last date",
+    h1: "Govt schemes & last dates,|alerts & reminders in plain language,|on your WhatsApp, before it's too late",
     lead: "Completely free. Only the topics you choose.",
     join: "Get free alerts on WhatsApp", joinNote: "WhatsApp opens with the message already typed. Just press Send.",
     langL: "Language:", formLink: "Rather not open WhatsApp? Fill the form here ↓",
@@ -85,7 +85,7 @@ const TEXT = {
     title: "RemindG | ਸਰਕਾਰੀ ਜਾਣਕਾਰੀ, ਸੌਖੀ ਭਾਸ਼ਾ, ਸਹੀ ਸਮੇਂ 'ਤੇ",
     skip: "ਸਿੱਧਾ ਜਾਣਕਾਰੀ 'ਤੇ ਜਾਓ",
     nav1: "ਸਾਡੇ ਬਾਰੇ", nav2: "ਵਿਸ਼ੇ", nav3: "ਸਾਰੇ ਅਲਰਟ",
-    h1: "ਸਰਕਾਰੀ ਯੋਜਨਾਵਾਂ ਤੇ ਤਾਰੀਖ਼ਾਂ, ਸੌਖੀ ਭਾਸ਼ਾ ਵਿੱਚ, ਸਰਕਾਰੀ ਲਿੰਕ ਦੇ ਨਾਲ, ਆਖ਼ਰੀ ਤਾਰੀਖ਼ ਤੋਂ ਪਹਿਲਾਂ ਤੁਹਾਡੇ WhatsApp 'ਤੇ",
+    h1: "ਸਰਕਾਰੀ ਯੋਜਨਾਵਾਂ ਤੇ ਆਖ਼ਰੀ ਤਾਰੀਖ਼ਾਂ,|ਸੌਖੀ ਭਾਸ਼ਾ ਵਿੱਚ ਅਲਰਟ ਤੇ ਰਿਮਾਈਂਡਰ,|ਤੁਹਾਡੇ WhatsApp 'ਤੇ, ਦੇਰ ਹੋਣ ਤੋਂ ਪਹਿਲਾਂ",
     lead: "ਬਿਲਕੁਲ ਮੁਫ਼ਤ। ਸਿਰਫ਼ ਤੁਹਾਡੇ ਚੁਣੇ ਹੋਏ ਵਿਸ਼ਿਆਂ ਦੀ ਜਾਣਕਾਰੀ।",
     join: "WhatsApp 'ਤੇ ਮੁਫ਼ਤ ਅਲਰਟ ਪਾਓ", joinNote: "WhatsApp ਖੁੱਲ੍ਹੇਗਾ, ਸੁਨੇਹਾ ਪਹਿਲਾਂ ਤੋਂ ਲਿਖਿਆ ਹੋਵੇਗਾ। ਬੱਸ Send ਦਬਾਓ।",
     langL: "ਭਾਸ਼ਾ:", formLink: "WhatsApp ਨਹੀਂ ਖੋਲ੍ਹਣਾ? ਇੱਥੇ ਹੀ ਫ਼ਾਰਮ ਭਰੋ ↓",
@@ -247,7 +247,7 @@ function setLang(lang) {
   });
 
   const share = document.getElementById("share");
-  if (share) share.href = "https://wa.me/?text=" + encodeURIComponent(`${t.h1}\n${CONFIG.site}/?lang=${lang}`);
+  if (share) share.href = "https://wa.me/?text=" + encodeURIComponent(`${t.h1.replace(/\s*\|\s*/g, " ")}\n${CONFIG.site}/?lang=${lang}`);
 
   /* WhatsApp join: the message is typed for them, in the page's language */
   const wa = `https://wa.me/${CONFIG.whatsapp}?text=` + encodeURIComponent(t.waMsg);
@@ -416,14 +416,23 @@ $$("[data-topic]").forEach(b => b.addEventListener("click", () => {
 function fitTitle() {
   const h1 = document.querySelector(".hero h1");
   if (!h1) return;
-  /* Phrases end at commas; join them into 3 lines that grow longer: first, middle (rest), last */
-  const ph = h1.textContent.split(/(?<=,)\s*/).filter(Boolean);
-  const parts = ph.length > 3 ? [ph[0], ph.slice(1, -1).join(" "), ph[ph.length - 1]] : ph;
+  /* Lines are split at "|" if the text has it; otherwise phrases end at commas and are joined into 3 lines */
+  const raw = h1.dataset.raw && h1.textContent.replace(/\s+/g, "") === h1.dataset.flat ? h1.dataset.raw : h1.textContent;
+  let parts;
+  if (raw.includes("|")) parts = raw.split("|").map(p => p.trim()).filter(Boolean);
+  else {
+    const ph = raw.split(/(?<=,)\s*/).filter(Boolean);
+    parts = ph.length > 3 ? [ph[0], ph.slice(1, -1).join(" "), ph[ph.length - 1]] : ph;
+  }
+  h1.dataset.raw = raw;
+  h1.dataset.flat = parts.join("").replace(/\s+/g, "");
   h1.replaceChildren(...parts.map(p => Object.assign(document.createElement("span"), { className: "fit", textContent: p })));
   const spans = [...h1.children], max = h1.parentElement.clientWidth;
   /* Every line fills the full width, so the short first line comes out biggest and the long last line smallest */
   const w = spans.map(s => s.getBoundingClientRect().width);
-  spans.forEach((s, i) => { s.style.fontSize = Math.min(2.4, (max - 2) / w[i]) + "em"; });
+  /* each line as wide as the column, but never bigger than the line above it and never huge */
+  let prev = 1.7;
+  spans.forEach((s, i) => { const f = Math.min(prev, (max - 2) / w[i]); s.style.fontSize = f + "em"; prev = f; });
 }
 addEventListener("resize", () => { clearTimeout(fitTitle.t); fitTitle.t = setTimeout(fitTitle, 200); });
 document.fonts?.ready.then(fitTitle);
