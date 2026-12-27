@@ -75,7 +75,7 @@ h3 { font-size: 1.35rem; font-weight: 600; }
 .safe .ic { flex: none; color: var(--teal); }
 
 /* Hero heading fitted line by line */
-.hero h1 .fit { display: block; width: max-content; max-width: 100%; white-space: nowrap; }
+.hero h1 .fit { display: block; width: max-content; white-space: nowrap; line-height: 1.32; }
 /* Topic picker */
 .pick { padding-block: 64px; background: var(--teal-tint); }
 .pick h2 { text-align: center; }
@@ -322,3 +322,5 @@ h1, h2 { font-weight: 800; }
 .pick-form { font-weight: 600; }
 .pick-all { font-weight: 700; }
 @media (max-width: 600px) { .pick-act .btn { width: 100%; } }
+.hero-text { min-width: 0; }
+.hero h1 { width: 100%; overflow: hidden; }

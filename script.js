@@ -18,8 +18,8 @@ const TEXT = {
     title: "RemindG | Government updates, in plain language, on time",
     skip: "Skip to content",
     nav1: "About us", nav2: "Topics", nav3: "All alerts",
-    h1: "Government updates, in plain language, on time",
-    lead: "Reliable information on government schemes and deadlines, straight to your WhatsApp. Completely free.",
+    h1: "Govt schemes & dates, explained in plain language, on your WhatsApp before the last date",
+    lead: "Completely free. Only the topics you choose.",
     join: "Get free alerts on WhatsApp", joinNote: "WhatsApp opens with the message already typed. Just press Send.",
     langL: "Language:", formLink: "Rather not open WhatsApp? Fill the form here ↓",
     urgH: "Urgent alerts", latH: "Latest alerts", allA: "See all alerts", updL: "Last updated:",
@@ -85,8 +85,8 @@ const TEXT = {
     title: "RemindG | ਸਰਕਾਰੀ ਜਾਣਕਾਰੀ, ਸੌਖੀ ਭਾਸ਼ਾ, ਸਹੀ ਸਮੇਂ 'ਤੇ",
     skip: "ਸਿੱਧਾ ਜਾਣਕਾਰੀ 'ਤੇ ਜਾਓ",
     nav1: "ਸਾਡੇ ਬਾਰੇ", nav2: "ਵਿਸ਼ੇ", nav3: "ਸਾਰੇ ਅਲਰਟ",
-    h1: "ਸਰਕਾਰੀ ਜਾਣਕਾਰੀ, ਸੌਖੀ ਭਾਸ਼ਾ, ਸਹੀ ਸਮੇਂ 'ਤੇ",
-    lead: "ਸਰਕਾਰੀ ਯੋਜਨਾਵਾਂ ਅਤੇ ਆਖ਼ਰੀ ਤਾਰੀਖ਼ਾਂ ਦੀ ਪੱਕੀ ਜਾਣਕਾਰੀ, ਸਿੱਧੀ ਤੁਹਾਡੇ WhatsApp 'ਤੇ। ਬਿਲਕੁਲ ਮੁਫ਼ਤ।",
+    h1: "ਸਰਕਾਰੀ ਯੋਜਨਾਵਾਂ ਤੇ ਤਾਰੀਖ਼ਾਂ, ਸੌਖੀ ਭਾਸ਼ਾ ਵਿੱਚ, ਸਰਕਾਰੀ ਲਿੰਕ ਦੇ ਨਾਲ, ਆਖ਼ਰੀ ਤਾਰੀਖ਼ ਤੋਂ ਪਹਿਲਾਂ ਤੁਹਾਡੇ WhatsApp 'ਤੇ",
+    lead: "ਬਿਲਕੁਲ ਮੁਫ਼ਤ। ਸਿਰਫ਼ ਤੁਹਾਡੇ ਚੁਣੇ ਹੋਏ ਵਿਸ਼ਿਆਂ ਦੀ ਜਾਣਕਾਰੀ।",
     join: "WhatsApp 'ਤੇ ਮੁਫ਼ਤ ਅਲਰਟ ਪਾਓ", joinNote: "WhatsApp ਖੁੱਲ੍ਹੇਗਾ, ਸੁਨੇਹਾ ਪਹਿਲਾਂ ਤੋਂ ਲਿਖਿਆ ਹੋਵੇਗਾ। ਬੱਸ Send ਦਬਾਓ।",
     langL: "ਭਾਸ਼ਾ:", formLink: "WhatsApp ਨਹੀਂ ਖੋਲ੍ਹਣਾ? ਇੱਥੇ ਹੀ ਫ਼ਾਰਮ ਭਰੋ ↓",
     urgH: "ਜ਼ਰੂਰੀ ਅਲਰਟ", latH: "ਤਾਜ਼ਾ ਅਲਰਟ", allA: "ਸਾਰੇ ਅਲਰਟ ਵੇਖੋ", updL: "ਆਖ਼ਰੀ ਅੱਪਡੇਟ:",
@@ -416,11 +416,14 @@ $$("[data-topic]").forEach(b => b.addEventListener("click", () => {
 function fitTitle() {
   const h1 = document.querySelector(".hero h1");
   if (!h1) return;
-  const parts = h1.textContent.split(/(?<=,)\s*/).filter(Boolean);
+  /* Phrases end at commas; join them into 3 lines that grow longer: first, middle (rest), last */
+  const ph = h1.textContent.split(/(?<=,)\s*/).filter(Boolean);
+  const parts = ph.length > 3 ? [ph[0], ph.slice(1, -1).join(" "), ph[ph.length - 1]] : ph;
   h1.replaceChildren(...parts.map(p => Object.assign(document.createElement("span"), { className: "fit", textContent: p })));
-  const spans = [...h1.children], max = h1.clientWidth;
-  const w = spans.map(s => s.getBoundingClientRect().width), target = Math.min(max, Math.max(...w));
-  spans.forEach((s, i) => { s.style.fontSize = Math.min(1.8, target / w[i]) + "em"; });
+  const spans = [...h1.children], max = h1.parentElement.clientWidth;
+  /* Every line fills the full width, so the short first line comes out biggest and the long last line smallest */
+  const w = spans.map(s => s.getBoundingClientRect().width);
+  spans.forEach((s, i) => { s.style.fontSize = Math.min(2.4, (max - 2) / w[i]) + "em"; });
 }
 addEventListener("resize", () => { clearTimeout(fitTitle.t); fitTitle.t = setTimeout(fitTitle, 200); });
 document.fonts?.ready.then(fitTitle);
