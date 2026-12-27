@@ -73,6 +73,15 @@
     <svg class="arcs" viewBox="0 0 800 800" aria-hidden="true"><circle cx="400" cy="400" r="190"/><circle cx="400" cy="400" r="285"/><circle cx="400" cy="400" r="380"/></svg>
     <div class="wrap hero-in">
       <div class="hero-text">
+        <div class="slides" id="slides" aria-roledescription="carousel">
+          <figure class="slide on"><img src="assets/slides/1.webp" width="768" height="480" alt="" fetchpriority="high"><figcaption data-i="s1">तारीख़ निकल गई? फिर पछतावा।</figcaption></figure>
+          <figure class="slide"><img src="assets/slides/2.webp" width="768" height="480" alt="" loading="lazy">
+            <div class="slide-alert" aria-hidden="true"><span class="tag tag-chetavani" data-i="sTag">चेतावनी</span><b data-i="sAl">किसान ट्यूबवेल: बिना मंज़ूरी का अतिरिक्त लोड नियमित कराएँ</b><small data-i="sAlD">आख़िरी तारीख़ 29 दिसंबर</small></div>
+            <figcaption data-i="s2">सही जानकारी, समय रहते, सीधे WhatsApp पर।</figcaption></figure>
+          <figure class="slide"><img src="assets/slides/3.webp" width="768" height="480" alt="" loading="lazy"><figcaption data-i="s3">अब तारीख़ याद रखना आपका नहीं, RemindG का काम है।</figcaption></figure>
+          <div class="slide-dots"><button type="button" aria-label="1" class="on"></button><button type="button" aria-label="2"></button><button type="button" aria-label="3"></button></div>
+          <small class="slide-note" data-i="sNote">तस्वीरें प्रतीकात्मक हैं</small>
+        </div>
         <h1 data-i="h1">सरकारी जानकारी, आसान भाषा, सही समय पर</h1>
         <p class="lead" data-i="lead">सरकारी योजनाओं और आख़िरी तारीख़ों की पक्की जानकारी, सीधे आपके WhatsApp पर। बिल्कुल मुफ़्त।</p>
         <div class="cta-row">
@@ -135,6 +144,10 @@
         <label><span data-i="fArea">आप कहाँ रहते हैं?</span><select name="area" required data-opts="area"></select></label>
         <label><span data-i="fSrc">हमारे बारे में कैसे पता चला? (ज़रूरी नहीं)</span><select name="src" data-opts="src"></select></label>
         <label class="opt consent"><input type="checkbox" name="ok" required> <span data-i="fOk">मैं RemindG से WhatsApp पर सूचना पाने के लिए सहमत हूँ। मेरा नंबर किसी और को नहीं दिया जाएगा। मैं कभी भी STOP लिखकर बंद कर सकता/सकती हूँ।</span></label>
+        <ul class="safe">
+          <li><svg class="ic" aria-hidden="true"><use href="#i-lock"/></svg><span data-i="safe1">हम OTP, आधार नंबर या पैसा कभी नहीं माँगते।</span></li>
+          <li><svg class="ic" aria-hidden="true"><use href="#i-shield"/></svg><span data-i="safe2">निजी सेवा, सरकारी नहीं।</span></li>
+        </ul>
         <p class="ferr" role="alert" hidden data-i="fErr">कृपया कम से कम एक विषय चुनें।</p>
         <button class="btn btn-orange" type="submit" data-i="fSend">जुड़ें</button>
       </form>
