@@ -379,12 +379,9 @@ function renderPick(lang) {
     .filter(a => !a.hide && (!a.date || daysTo(a.date) >= 0) && (pickTopic === "sab" || a.topic === pickTopic))
     .sort((x, y) => (x.date || "9").localeCompare(y.date || "9"));
   const parts = [];
-  if (list.length) {
-    const ul = document.createElement("ul");
-    ul.className = "urgent-list pick-list";
-    ul.append(...list.map(a => alertItem(a, lang, false)));
-    parts.push(ul);
-  } else parts.push(Object.assign(document.createElement("p"), { className: "pick-none", textContent: t.pickNone }));
+  /* WhatsApp button and form link always sit in the same place, right under the topic buttons */
+  const act = document.createElement("div");
+  act.className = "pick-act";
   const wa = document.createElement("a");
   wa.className = "btn btn-orange";
   wa.href = `https://wa.me/${CONFIG.whatsapp}?text=` + encodeURIComponent(t.waTopic.replace("{t}", t["tp_" + pickTopic]));
@@ -392,7 +389,21 @@ function renderPick(lang) {
   wa.innerHTML = '<svg class="ic ic-wa" aria-hidden="true"><use href="#i-wa"/></svg>';
   wa.append(t.pickWa);
   wa.addEventListener("click", () => track("tap-whatsapp-topic-" + pickTopic));
-  parts.push(wa);
+  const fl = Object.assign(document.createElement("a"), { className: "pick-form", href: "#join", textContent: t.formLink });
+  fl.addEventListener("click", () => track("tap-formlink-topic-" + pickTopic));
+  act.append(wa, fl);
+  parts.push(act);
+  /* Then at most three dates, and a link to the full list */
+  if (list.length) {
+    const ul = document.createElement("ul");
+    ul.className = "urgent-list pick-list";
+    ul.append(...list.slice(0, 3).map(a => alertItem(a, lang, false)));
+    parts.push(ul);
+    if (list.length > 3) {
+      const all = Object.assign(document.createElement("a"), { className: "pick-all", href: "alerts.html", textContent: `${t.allA} (${list.length})` });
+      parts.push(all);
+    }
+  } else parts.push(Object.assign(document.createElement("p"), { className: "pick-none", textContent: t.pickNone }));
   out.replaceChildren(...parts);
 }
 $$("[data-topic]").forEach(b => b.addEventListener("click", () => {
@@ -422,11 +433,13 @@ if ("ResizeObserver" in window && document.querySelector(".hero h1")) {
 /* Phones: keep a WhatsApp button at the bottom once the top one has scrolled away. */
 const stick = document.getElementById("stick"), heroJoin = document.querySelector(".hero [data-join]");
 if (stick && heroJoin && "IntersectionObserver" in window) {
-  let heroSeen = true, joinSeen = false;
-  const upd = () => { stick.hidden = heroSeen || joinSeen; };
+  let heroSeen = true, joinSeen = false, pickSeen = false;
+  const upd = () => { stick.hidden = heroSeen || joinSeen || pickSeen; };
   new IntersectionObserver(([e]) => { heroSeen = e.isIntersecting || e.boundingClientRect.top > 0; upd(); }).observe(heroJoin);
   const js = document.getElementById("join");
   if (js) new IntersectionObserver(([e]) => { joinSeen = e.isIntersecting; upd(); }).observe(js);
+  const pk = document.getElementById("pickOut");
+  if (pk) new IntersectionObserver(([e]) => { pickSeen = e.isIntersecting; upd(); }).observe(pk);
 }
 
 /* Contact details and links from CONFIG */
