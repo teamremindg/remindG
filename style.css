@@ -268,7 +268,7 @@ footer { background: var(--teal-deep); color: #fff; }
 .al-src { margin-top: 4px; font-size: 1rem; color: var(--muted); }
 .al.over { opacity: .6; }
 
-@media (min-width: 901px) { .slides ~ h1 { font-size: clamp(2rem, 1.2rem + 1.6vw, 2.5rem); } .slides { aspect-ratio: 2 / 1; } .hero-in:has(.slides) { padding-top: 44px; } }
+@media (min-width: 901px) { .slides ~ h1 { font-size: clamp(1.8rem, 1rem + 1.3vw, 2.2rem); } .slides { aspect-ratio: 2 / 1; } .hero-in:has(.slides) { padding-top: 44px; } }
 @media (max-width: 900px) {
   .nav { display: none; }
   .langs { margin-left: auto; }
@@ -316,3 +316,5 @@ footer { background: var(--teal-deep); color: #fff; }
 }
 h1, h2 { font-weight: 800; }
 .pick-list .al:first-child { border-top: 0; padding-top: 0; }
+.ic-wa { width: 30px; height: 30px; }
+.btn .ic-wa { margin-block: -4px; filter: drop-shadow(0 1px 1px rgb(0 0 0 / .25)); }

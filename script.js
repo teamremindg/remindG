@@ -389,7 +389,7 @@ function renderPick(lang) {
   wa.className = "btn btn-orange";
   wa.href = `https://wa.me/${CONFIG.whatsapp}?text=` + encodeURIComponent(t.waTopic.replace("{t}", t["tp_" + pickTopic]));
   wa.target = "_blank"; wa.rel = "noopener";
-  wa.innerHTML = '<svg class="ic" aria-hidden="true"><use href="#i-chat"/></svg>';
+  wa.innerHTML = '<svg class="ic ic-wa" aria-hidden="true"><use href="#i-wa"/></svg>';
   wa.append(t.pickWa);
   wa.addEventListener("click", () => track("tap-whatsapp-topic-" + pickTopic));
   parts.push(wa);
@@ -409,10 +409,15 @@ function fitTitle() {
   h1.replaceChildren(...parts.map(p => Object.assign(document.createElement("span"), { className: "fit", textContent: p })));
   const spans = [...h1.children], max = h1.clientWidth;
   const w = spans.map(s => s.getBoundingClientRect().width), target = Math.min(max, Math.max(...w));
-  spans.forEach((s, i) => { s.style.fontSize = Math.min(1.25, target / w[i]) + "em"; });
+  spans.forEach((s, i) => { s.style.fontSize = Math.min(1.8, target / w[i]) + "em"; });
 }
 addEventListener("resize", () => { clearTimeout(fitTitle.t); fitTitle.t = setTimeout(fitTitle, 200); });
 document.fonts?.ready.then(fitTitle);
+document.fonts?.addEventListener?.("loadingdone", fitTitle);
+if ("ResizeObserver" in window && document.querySelector(".hero h1")) {
+  let lastW = 0;
+  new ResizeObserver(([e]) => { const w = Math.round(e.contentRect.width); if (w !== lastW) { lastW = w; fitTitle(); } }).observe(document.querySelector(".hero h1"));
+}
 
 /* Phones: keep a WhatsApp button at the bottom once the top one has scrolled away. */
 const stick = document.getElementById("stick"), heroJoin = document.querySelector(".hero [data-join]");
