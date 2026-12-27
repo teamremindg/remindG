@@ -327,7 +327,7 @@ h1, h2 { font-weight: 800; }
 
 /* Founder card in "Who we are" */
 .founder { margin: 30px 0 0; display: flex; gap: 22px; align-items: center; background: var(--teal-tint); border-radius: 20px; padding: 20px 22px; }
-.founder img { flex: none; width: 128px; height: 128px; border-radius: 50%; object-fit: cover;
+.founder img { flex: none; width: 168px; height: 168px; border-radius: 50%; object-fit: cover;
   border: 4px solid #fff; box-shadow: 0 0 0 4px var(--teal), 0 0 0 9px rgba(254,104,2,.35); }
 .founder figcaption { display: grid; gap: 6px; }
 .founder blockquote { margin: 0; font-size: 1.06rem; line-height: 1.6; color: var(--ink); }
@@ -335,5 +335,5 @@ h1, h2 { font-weight: 800; }
 .founder small { color: var(--muted); font-size: .92rem; }
 @media (max-width: 600px) {
   .founder { flex-direction: column; text-align: center; padding: 22px 18px; }
-  .founder img { width: 116px; height: 116px; }
+  .founder img { width: 156px; height: 156px; }
 }
