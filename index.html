@@ -16,7 +16,7 @@
 <link rel="icon" type="image/svg+xml" href="assets/logo-mark.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Baloo+Paaji+2:wght@600;700&family=Mukta:wght@400;500;700&family=Mukta+Mahee:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;600;700&family=Martel:wght@700;800&family=Tiro+Devanagari+Hindi&family=Tiro+Gurmukhi&family=Baloo+Paaji+2:wght@600;700&display=swap">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -119,43 +119,19 @@
     </div>
   </section>
 
-  <section class="join" id="join">
-    <div class="wrap join-in">
-      <div>
-        <h2 data-i="stepsH">जुड़ने के बाद क्या होगा</h2>
-        <ol class="steps">
-          <li><b>1</b><div><h3 data-i="st1t">संदेश भेजें</h3><p data-i="st1">WhatsApp बटन दबाएँ। संदेश पहले से लिखा है, बस Send दबाएँ। या साथ वाला फ़ॉर्म भरें।</p></div></li>
-          <li><b>2</b><div><h3 data-i="st2t">हमारा नंबर सेव करें</h3><p><span data-i="st2">70878 07796 को “RemindG” नाम से सेव करें, तभी हमारे संदेश आप तक पहुँचेंगे।</span></p></div></li>
-          <li><b>3</b><div><h3 data-i="st3t">जानकारी पाएँ</h3><p data-i="st3">आपके विषयों और ज़रूरी सूचनाओं की जानकारी, आख़िरी तारीख़ से पहले चेतावनी के साथ। STOP लिखकर कभी भी बंद करें।</p></div></li>
-        </ol>
-        <p class="channel"><span data-i="chT">सिर्फ़ आम ख़बरें चाहिए?</span> <a href="https://whatsapp.com/channel/0029VbF6Kjy3wtb4xcmKKJ14" target="_blank" rel="noopener" data-i="chA">हमारा WhatsApp Channel फ़ॉलो करें</a></p>
+  <section class="pick" id="pick">
+    <div class="wrap">
+      <h2 data-i="pickH">आपको किसकी तारीख़ याद रखनी है?</h2>
+      <div class="pick-btns" role="group">
+        <button type="button" data-topic="yojana" aria-pressed="false" data-i="tp_yojana">योजनाएँ और खेती</button>
+        <button type="button" data-topic="padhai" aria-pressed="false" data-i="tp_padhai">बच्चों की पढ़ाई</button>
+        <button type="button" data-topic="paisa" aria-pressed="false" data-i="tp_paisa">बिल, टैक्स, पैसा</button>
+        <button type="button" data-topic="sehat" aria-pressed="false" data-i="tp_sehat">सेहत और इलाज</button>
+        <button type="button" data-topic="kagaz" aria-pressed="false" data-i="tp_kagaz">आधार और काग़ज़ात</button>
+        <button type="button" data-topic="sab" aria-pressed="false" data-i="tp_sab">सब कुछ</button>
       </div>
-      <div class="signup-wrap">
-      <form class="signup" id="signup" method="post">
-        <h3 data-i="fH">फ़ॉर्म से जुड़ें</h3>
-        <label><span data-i="fName">आपका नाम</span><input name="name" autocomplete="name" required></label>
-        <label><span data-i="fNum">WhatsApp नंबर (10 अंक)</span><input name="phone" type="tel" inputmode="numeric" autocomplete="tel" placeholder="98765 43210" pattern="[0-9 ]{10,12}" maxlength="12" required></label>
-        <fieldset><legend data-i="fLang">भाषा</legend>
-          <label class="opt"><input type="radio" name="lang" value="hi" checked> हिंदी</label>
-          <label class="opt"><input type="radio" name="lang" value="pa"> ਪੰਜਾਬੀ</label>
-          <label class="opt"><input type="radio" name="lang" value="en"> English</label>
-        </fieldset>
-        <fieldset><legend data-i="fTop">किन विषयों पर जानकारी चाहिए?</legend><div class="opts" data-opts="topics" data-type="checkbox"></div></fieldset>
-        <label><span data-i="fArea">आप कहाँ रहते हैं?</span><select name="area" required data-opts="area"></select></label>
-        <label><span data-i="fSrc">हमारे बारे में कैसे पता चला? (ज़रूरी नहीं)</span><select name="src" data-opts="src"></select></label>
-        <label class="opt consent"><input type="checkbox" name="ok" required> <span data-i="fOk">मैं RemindG से WhatsApp पर सूचना पाने के लिए सहमत हूँ। मेरा नंबर किसी और को नहीं दिया जाएगा। मैं कभी भी STOP लिखकर बंद कर सकता/सकती हूँ।</span></label>
-        <ul class="safe">
-          <li><svg class="ic" aria-hidden="true"><use href="#i-lock"/></svg><span data-i="safe1">हम OTP, आधार नंबर या पैसा कभी नहीं माँगते।</span></li>
-          <li><svg class="ic" aria-hidden="true"><use href="#i-shield"/></svg><span data-i="safe2">निजी सेवा, सरकारी नहीं।</span></li>
-        </ul>
-        <p class="ferr" role="alert" hidden data-i="fErr">कृपया कम से कम एक विषय चुनें।</p>
-        <button class="btn btn-orange" type="submit" data-i="fSend">जुड़ें</button>
-      </form>
-      <div class="signup done-box" id="signupDone" role="status" hidden>
-        <p class="done" data-i="fDone">धन्यवाद! हम जल्द WhatsApp पर संपर्क करेंगे।</p>
-        <p data-i="fSave">तब तक हमारा नंबर 70878 07796 “RemindG” नाम से सेव कर लें।</p>
-        <button class="btn btn-teal" type="button" id="signupAgain" data-i="fAgain">किसी और को भी जोड़ें</button>
-      </div>
+      <div class="pick-out" id="pickOut" aria-live="polite">
+        <p class="pick-hint" data-i="pickHint">ऊपर कोई विषय चुनें, उसकी आने वाली तारीख़ें यहाँ दिखेंगी।</p>
       </div>
     </div>
   </section>
@@ -183,6 +159,45 @@
       <p data-i="about1">RemindG एक नागरिक पहल है। हमारा मक़सद सीधा है: किसी योजना, नए नियम, सर्वे या आवेदन की आख़िरी तारीख़ सिर्फ़ इसलिए न छूटे कि आपको पता नहीं चला।</p>
       <p data-i="about2">आप अपने काम के विषय चुनते हैं। हम सरकारी स्रोत देखते हैं, बात को आसान भाषा में लिखते हैं और समय रहते आपको बताते हैं।</p>
       <p class="scope"><svg class="ic" aria-hidden="true"><use href="#i-pin"/></svg><span data-i="scope">अभी केंद्र सरकार और पंजाब सरकार की जानकारी, आपके इलाक़े की घोषणाओं के साथ। आगे दूसरे राज्य भी जुड़ेंगे।</span></p>
+    </div>
+  </section>
+
+  <section class="join" id="join">
+    <div class="wrap join-in">
+      <div>
+        <h2 data-i="stepsH">जुड़ने के बाद क्या होगा</h2>
+        <ol class="steps">
+          <li><b>1</b><div><h3 data-i="st1t">संदेश भेजें</h3><p data-i="st1">WhatsApp बटन दबाएँ। संदेश पहले से लिखा है, बस Send दबाएँ। या साथ वाला फ़ॉर्म भरें।</p></div></li>
+          <li><b>2</b><div><h3 data-i="st2t">हमारा नंबर सेव करें</h3><p><span data-i="st2">70878 07796 को “RemindG” नाम से सेव करें, तभी हमारे संदेश आप तक पहुँचेंगे।</span></p></div></li>
+          <li><b>3</b><div><h3 data-i="st3t">जानकारी पाएँ</h3><p data-i="st3">आपके विषयों और ज़रूरी सूचनाओं की जानकारी, आख़िरी तारीख़ से पहले चेतावनी के साथ। STOP लिखकर कभी भी बंद करें।</p></div></li>
+        </ol>
+        <p class="channel"><span data-i="chT">सिर्फ़ आम ख़बरें चाहिए?</span> <a href="https://whatsapp.com/channel/0029VbF6Kjy3wtb4xcmKKJ14" target="_blank" rel="noopener" data-i="chA">हमारा WhatsApp Channel फ़ॉलो करें</a></p>
+      </div>
+      <div class="signup-wrap">
+      <form class="signup" id="signup" method="post">
+        <h3 data-i="fH">फ़ॉर्म से जुड़ें</h3>
+        <label><span data-i="fName">आपका नाम</span><input name="name" autocomplete="name" required></label>
+        <label><span data-i="fNum">WhatsApp नंबर (10 अंक)</span><input name="phone" type="tel" inputmode="numeric" autocomplete="tel" placeholder="98765 43210" pattern="[0-9 ]{10,12}" maxlength="12" required></label>
+        <fieldset><legend data-i="fLang">भाषा</legend>
+          <label class="opt"><input type="radio" name="lang" value="hi" checked> हिंदी</label>
+          <label class="opt"><input type="radio" name="lang" value="pa"> ਪੰਜਾਬੀ</label>
+          <label class="opt"><input type="radio" name="lang" value="en"> English</label>
+        </fieldset>
+        <fieldset><legend data-i="fTop">किन विषयों पर जानकारी चाहिए?</legend><div class="opts" data-opts="topics" data-type="checkbox"></div></fieldset>
+        <label class="opt consent"><input type="checkbox" name="ok" required> <span data-i="fOk">मैं RemindG से WhatsApp पर सूचना पाने के लिए सहमत हूँ। मेरा नंबर किसी और को नहीं दिया जाएगा। मैं कभी भी STOP लिखकर बंद कर सकता/सकती हूँ।</span></label>
+        <ul class="safe">
+          <li><svg class="ic" aria-hidden="true"><use href="#i-lock"/></svg><span data-i="safe1">हम OTP, आधार नंबर या पैसा कभी नहीं माँगते।</span></li>
+          <li><svg class="ic" aria-hidden="true"><use href="#i-shield"/></svg><span data-i="safe2">निजी सेवा, सरकारी नहीं।</span></li>
+        </ul>
+        <p class="ferr" role="alert" hidden data-i="fErr">कृपया कम से कम एक विषय चुनें।</p>
+        <button class="btn btn-orange" type="submit" data-i="fSend">जुड़ें</button>
+      </form>
+      <div class="signup done-box" id="signupDone" role="status" hidden>
+        <p class="done" data-i="fDone">धन्यवाद! हम जल्द WhatsApp पर संपर्क करेंगे।</p>
+        <p data-i="fSave">तब तक हमारा नंबर 70878 07796 “RemindG” नाम से सेव कर लें।</p>
+        <button class="btn btn-teal" type="button" id="signupAgain" data-i="fAgain">किसी और को भी जोड़ें</button>
+      </div>
+      </div>
     </div>
   </section>
 
@@ -218,6 +233,7 @@
     <ul class="shop-list" id="shopList"></ul>
   </section>
 </main>
+<div class="stick" id="stick" hidden><a class="btn btn-orange" data-join href="#join"><svg class="ic" aria-hidden="true"><use href="#i-chat"/></svg><span data-i="join">WhatsApp पर मुफ़्त अलर्ट पाएँ</span></a></div>
 
 <footer id="join">
   <div class="wrap foot">

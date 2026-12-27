@@ -16,7 +16,7 @@ const ALERTS_UPDATED = "2026-12-27";
 
 const ALERTS = [
   {
-    id: "R-005", tag: "chetavani", sent: "2026-12-25", date: "2026-12-29",
+    id: "R-005", topic: "yojana", tag: "chetavani", sent: "2026-12-25", date: "2026-12-29",
     url: "https://docs.pspcl.in/docs/cecommercial2620260930142515633.pdf", site: "pspcl.in",
     title: {
       hi: "किसान ट्यूबवेल: बिना मंज़ूरी का अतिरिक्त लोड नियमित कराएँ (PSPCL)",
@@ -30,7 +30,7 @@ const ALERTS = [
     }
   },
   {
-    id: "R-001", tag: "chetavani", sent: "2026-12-25", date: "2026-12-31",
+    id: "R-001", topic: "padhai", tag: "chetavani", sent: "2026-12-25", date: "2026-12-31",
     url: "https://scholarships.gov.in", site: "scholarships.gov.in",
     title: {
       hi: "PM-USP छात्रवृत्ति (CSSS): नई अर्ज़ी",
@@ -44,7 +44,7 @@ const ALERTS = [
     }
   },
   {
-    id: "R-004", tag: "chetavani", sent: "2026-12-25", date: "2026-12-31",
+    id: "R-004", topic: "paisa", tag: "chetavani", sent: "2026-12-25", date: "2026-12-31",
     url: "https://www.incometax.gov.in", site: "incometax.gov.in",
     title: {
       hi: "ITR छूट गई? लेट (belated) रिटर्न की आख़िरी तारीख़",
@@ -58,7 +58,7 @@ const ALERTS = [
     }
   },
   {
-    id: "R-007", tag: "chetavani", sent: "2026-12-25", date: "2026-12-31",
+    id: "R-007", topic: "kagaz", tag: "chetavani", sent: "2026-12-25", date: "2026-12-31",
     url: "https://uidai.gov.in/en/announcements", site: "uidai.gov.in",
     title: {
       hi: "आधार ऐप से ईमेल अपडेट मुफ़्त",
@@ -72,7 +72,7 @@ const ALERTS = [
     }
   },
   {
-    id: "R-006", tag: "chetavani", sent: "2026-12-25", date: "2026-12-31",
+    id: "R-006", topic: "paisa", tag: "chetavani", sent: "2026-12-25", date: "2026-12-31",
     url: "https://www.incometax.gov.in", site: "incometax.gov.in",
     title: {
       hi: "FAST-DS 2026: विदेशी संपत्ति की घोषणा (Form-1)",
@@ -86,7 +86,7 @@ const ALERTS = [
     }
   },
   {
-    id: "R-003", tag: "badhi", sent: "2026-12-25", date: "2027-02-11",
+    id: "R-003", topic: "paisa", tag: "badhi", sent: "2026-12-25", date: "2027-02-11",
     url: "https://docs.pspcl.in/docs/cecommercial2620261224150621479.pdf", site: "pspcl.in",
     title: {
       hi: "बिजली बिल का पुराना बकाया: PSPCL OTS, ब्याज़ माफ़",
@@ -100,7 +100,7 @@ const ALERTS = [
     }
   },
   {
-    id: "R-002", tag: "update", sent: "2026-12-25", date: "2027-06-14",
+    id: "R-002", topic: "kagaz", tag: "update", sent: "2026-12-25", date: "2027-06-14",
     url: "https://uidai.gov.in/en/announcements", site: "uidai.gov.in",
     title: {
       hi: "आधार: दस्तावेज़ ऑनलाइन अपडेट मुफ़्त (myAadhaar)",

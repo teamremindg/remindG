@@ -67,6 +67,8 @@ const TEXT = {
     last: "Last date", on: "Date",
     shareT: "Found this useful? Pass it on to family and neighbours.",
     share: "Share on WhatsApp",
+    pickH: "Which dates do you need to keep track of?", pickHint: "Pick a topic above to see its coming dates here.", pickNone: "No open dates right now. We will tell you as soon as one comes.", pickWa: "Get these on WhatsApp", waTopic: "Hello RemindG, I want to join. Topic: {t}. Language: English",
+    tp_yojana: "Schemes and farming", tp_padhai: "Children's education", tp_paisa: "Bills, tax, money", tp_sehat: "Health and treatment", tp_kagaz: "Aadhaar and documents", tp_sab: "Everything",
     s1: "When was the last date for the form? Nobody remembers.", s2: "The right information, in time, straight on WhatsApp.", s3: "Remembering dates is no longer your job. It's RemindG's.", sNote: "Pictures are illustrative",
     safe1: "We never ask for an OTP, Aadhaar number or money.", safe2: "A private service, not a government one.",
     l1: "Who has to remember everyone's dates at home? You?", l2: "The government changes something every month. We sort out what matters to you.", l3: "No daily messages. Maybe just one a year, but one that matters to you.",
@@ -132,6 +134,8 @@ const TEXT = {
     last: "ਆਖ਼ਰੀ ਤਾਰੀਖ਼", on: "ਤਾਰੀਖ਼",
     shareT: "ਕੰਮ ਦੀ ਲੱਗੀ? ਪਰਿਵਾਰ ਅਤੇ ਗੁਆਂਢੀਆਂ ਨੂੰ ਅੱਗੇ ਭੇਜੋ।",
     share: "WhatsApp 'ਤੇ ਅੱਗੇ ਭੇਜੋ",
+    pickH: "ਤੁਹਾਨੂੰ ਕਿਸ ਦੀ ਤਾਰੀਖ਼ ਯਾਦ ਰੱਖਣੀ ਹੈ?", pickHint: "ਉੱਪਰ ਕੋਈ ਵਿਸ਼ਾ ਚੁਣੋ, ਉਸ ਦੀਆਂ ਆਉਣ ਵਾਲੀਆਂ ਤਾਰੀਖ਼ਾਂ ਇੱਥੇ ਦਿਸਣਗੀਆਂ।", pickNone: "ਹਾਲੇ ਕੋਈ ਤਾਰੀਖ਼ ਨਹੀਂ, ਆਉਂਦੇ ਹੀ ਦੱਸਾਂਗੇ।", pickWa: "ਇਹ ਜਾਣਕਾਰੀ WhatsApp 'ਤੇ ਪਾਓ", waTopic: "ਸਤ ਸ੍ਰੀ ਅਕਾਲ RemindG, ਮੈਂ ਜੁੜਨਾ ਚਾਹੁੰਦਾ/ਚਾਹੁੰਦੀ ਹਾਂ। ਵਿਸ਼ਾ: {t}। ਭਾਸ਼ਾ: ਪੰਜਾਬੀ",
+    tp_yojana: "ਯੋਜਨਾਵਾਂ ਅਤੇ ਖੇਤੀ", tp_padhai: "ਬੱਚਿਆਂ ਦੀ ਪੜ੍ਹਾਈ", tp_paisa: "ਬਿੱਲ, ਟੈਕਸ, ਪੈਸਾ", tp_sehat: "ਸਿਹਤ ਅਤੇ ਇਲਾਜ", tp_kagaz: "ਆਧਾਰ ਅਤੇ ਕਾਗ਼ਜ਼ਾਤ", tp_sab: "ਸਭ ਕੁਝ",
     s1: "ਫ਼ਾਰਮ ਦੀ ਆਖ਼ਰੀ ਤਾਰੀਖ਼ ਕਦੋਂ ਸੀ? ਕਿਸੇ ਨੂੰ ਯਾਦ ਨਹੀਂ।", s2: "ਸਹੀ ਜਾਣਕਾਰੀ, ਸਮੇਂ ਸਿਰ, ਸਿੱਧੀ WhatsApp 'ਤੇ।", s3: "ਹੁਣ ਤਾਰੀਖ਼ ਯਾਦ ਰੱਖਣਾ ਤੁਹਾਡਾ ਨਹੀਂ, RemindG ਦਾ ਕੰਮ ਹੈ।", sNote: "ਤਸਵੀਰਾਂ ਪ੍ਰਤੀਕਾਤਮਕ ਹਨ",
     safe1: "ਅਸੀਂ OTP, ਆਧਾਰ ਨੰਬਰ ਜਾਂ ਪੈਸੇ ਕਦੇ ਨਹੀਂ ਮੰਗਦੇ।", safe2: "ਨਿੱਜੀ ਸੇਵਾ, ਸਰਕਾਰੀ ਨਹੀਂ।",
     l1: "ਘਰ ਵਿੱਚ ਸਭ ਦੀਆਂ ਤਾਰੀਖ਼ਾਂ ਕਿਸ ਨੂੰ ਯਾਦ ਰੱਖਣੀਆਂ ਪੈਂਦੀਆਂ ਹਨ? ਤੁਹਾਨੂੰ?", l2: "ਸਰਕਾਰ ਹਰ ਮਹੀਨੇ ਕੁਝ ਨਾ ਕੁਝ ਬਦਲਦੀ ਹੈ। ਤੁਹਾਡੇ ਕੰਮ ਦਾ ਕੀ ਹੈ, ਅਸੀਂ ਛਾਂਟ ਕੇ ਦੱਸਦੇ ਹਾਂ।", l3: "ਰੋਜ਼ ਸੁਨੇਹੇ ਨਹੀਂ। ਸਾਲ ਵਿੱਚ ਇੱਕ ਹੀ ਆਵੇ, ਪਰ ਤੁਹਾਡੇ ਕੰਮ ਦਾ।",
@@ -211,7 +215,7 @@ const LAST = { hi: "आख़िरी तारीख़", pa: "ਆਖ਼ਰੀ
 
 /* Hindi is read from the page itself, so it is only written once. */
 TEXT.hi = { title: document.title, urgH: "ज़रूरी अलर्ट", latH: "ताज़ा अलर्ट", closed: "बंद", details: "सरकारी लिंक",
-  fFail: "भेज नहीं पाए। कृपया WhatsApp बटन दबाएँ।", shopMap: "Google Maps पर देखें", waMsg: "नमस्ते RemindG, मुझे जुड़ना है। भाषा: हिंदी" };
+  fFail: "भेज नहीं पाए। कृपया WhatsApp बटन दबाएँ।", pickNone: "अभी कोई तारीख़ नहीं, आते ही बताएँगे।", pickWa: "इसकी जानकारी WhatsApp पर पाएँ", waTopic: "नमस्ते RemindG, मुझे जुड़ना है। विषय: {t}। भाषा: हिंदी", shopMap: "Google Maps पर देखें", waMsg: "नमस्ते RemindG, मुझे जुड़ना है। भाषा: हिंदी" };
 $$("[data-i]").forEach(el => { TEXT.hi[el.dataset.i] ??= el.textContent; });
 
 /* Whole days from today (Indian time) to a YYYY-MM-DD date. */
@@ -254,6 +258,8 @@ function setLang(lang) {
   renderAlerts(lang);
   renderShops(lang);
   renderSlideAlert(lang);
+  renderPick(lang);
+  fitTitle();
   fitLines();
   if (document.getElementById("signup")) renderFormOpts(lang);
 }
@@ -362,6 +368,62 @@ function renderSlideAlert(lang) {
   when.textContent = a.date ? `${LAST[lang]}: ${fmtDate(a.date, lang)}` : "";
 }
 
+/* Topic picker: a tap shows that topic's open dates and a WhatsApp button that names the topic. */
+let pickTopic = null;
+function renderPick(lang) {
+  const out = document.getElementById("pickOut");
+  if (!out) return;
+  $$("[data-topic]").forEach(b => b.setAttribute("aria-pressed", b.dataset.topic === pickTopic));
+  if (!pickTopic) { out.replaceChildren(Object.assign(document.createElement("p"), { className: "pick-hint", textContent: TEXT[lang].pickHint })); return; }
+  const t = TEXT[lang], list = (typeof ALERTS === "undefined" ? [] : ALERTS)
+    .filter(a => !a.hide && (!a.date || daysTo(a.date) >= 0) && (pickTopic === "sab" || a.topic === pickTopic))
+    .sort((x, y) => (x.date || "9").localeCompare(y.date || "9"));
+  const parts = [];
+  if (list.length) {
+    const ul = document.createElement("ul");
+    ul.className = "urgent-list pick-list";
+    ul.append(...list.map(a => alertItem(a, lang, false)));
+    parts.push(ul);
+  } else parts.push(Object.assign(document.createElement("p"), { className: "pick-none", textContent: t.pickNone }));
+  const wa = document.createElement("a");
+  wa.className = "btn btn-orange";
+  wa.href = `https://wa.me/${CONFIG.whatsapp}?text=` + encodeURIComponent(t.waTopic.replace("{t}", t["tp_" + pickTopic]));
+  wa.target = "_blank"; wa.rel = "noopener";
+  wa.innerHTML = '<svg class="ic" aria-hidden="true"><use href="#i-chat"/></svg>';
+  wa.append(t.pickWa);
+  wa.addEventListener("click", () => track("tap-whatsapp-topic-" + pickTopic));
+  parts.push(wa);
+  out.replaceChildren(...parts);
+}
+$$("[data-topic]").forEach(b => b.addEventListener("click", () => {
+  pickTopic = b.dataset.topic;
+  track("topic-" + pickTopic);
+  renderPick(document.documentElement.lang);
+}));
+
+/* Main heading: one line per phrase, each sized so all lines end at the same width. */
+function fitTitle() {
+  const h1 = document.querySelector(".hero h1");
+  if (!h1) return;
+  const parts = h1.textContent.split(/(?<=,)\s*/).filter(Boolean);
+  h1.replaceChildren(...parts.map(p => Object.assign(document.createElement("span"), { className: "fit", textContent: p })));
+  const spans = [...h1.children], max = h1.clientWidth;
+  const w = spans.map(s => s.getBoundingClientRect().width), target = Math.min(max, Math.max(...w));
+  spans.forEach((s, i) => { s.style.fontSize = Math.min(1.25, target / w[i]) + "em"; });
+}
+addEventListener("resize", () => { clearTimeout(fitTitle.t); fitTitle.t = setTimeout(fitTitle, 200); });
+document.fonts?.ready.then(fitTitle);
+
+/* Phones: keep a WhatsApp button at the bottom once the top one has scrolled away. */
+const stick = document.getElementById("stick"), heroJoin = document.querySelector(".hero [data-join]");
+if (stick && heroJoin && "IntersectionObserver" in window) {
+  let heroSeen = true, joinSeen = false;
+  const upd = () => { stick.hidden = heroSeen || joinSeen; };
+  new IntersectionObserver(([e]) => { heroSeen = e.isIntersecting || e.boundingClientRect.top > 0; upd(); }).observe(heroJoin);
+  const js = document.getElementById("join");
+  if (js) new IntersectionObserver(([e]) => { joinSeen = e.isIntersecting; upd(); }).observe(js);
+}
+
 /* Contact details and links from CONFIG */
 const waLink = CONFIG.whatsapp && `https://wa.me/${CONFIG.whatsapp}`;
 
@@ -379,8 +441,8 @@ if (form) form.addEventListener("submit", async e => {
   body.append(g.name, f.name.value.trim());
   body.append(g.phone, f.phone.value.replace(/\D/g, "").slice(-10));
   topics.forEach(i => body.append(g.topics, g.opts.topics[i]));
-  body.append(g.area, g.opts.area[+f.area.value]);
-  if (f.src.value !== "") body.append(g.src, g.opts.src[+f.src.value]);
+  if (f.area && f.area.value !== "") body.append(g.area, g.opts.area[+f.area.value]);
+  if (f.src && f.src.value !== "") body.append(g.src, g.opts.src[+f.src.value]);
   body.append(g.ok, g.okText);
   body.append("pageHistory", g.page);
   const btn = form.querySelector("button[type=submit]");

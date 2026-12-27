@@ -8,8 +8,8 @@
   --ink: #10231f;
   --muted: #4a5f5a;
   --line: #d3e2df;
-  --display: "Baloo 2", "Baloo Paaji 2", "Noto Sans Devanagari", "Noto Sans Gurmukhi", system-ui, sans-serif;
-  --body: "Mukta", "Mukta Mahee", "Noto Sans Devanagari", "Noto Sans Gurmukhi", system-ui, sans-serif;
+  --display: "Cabin", "Martel", "Baloo Paaji 2", "Noto Sans Devanagari", "Noto Sans Gurmukhi", system-ui, sans-serif;
+  --body: "Cabin", "Tiro Devanagari Hindi", "Tiro Gurmukhi", "Noto Sans Devanagari", "Noto Sans Gurmukhi", system-ui, sans-serif;
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -73,6 +73,27 @@ h3 { font-size: 1.35rem; font-weight: 600; }
 .safe { display: grid; gap: 6px; margin: 0; padding: 12px 14px; list-style: none; border-radius: 12px; background: var(--teal-tint); font-weight: 600; color: var(--teal-deep); }
 .safe li { display: flex; gap: 8px; align-items: center; }
 .safe .ic { flex: none; color: var(--teal); }
+
+/* Hero heading fitted line by line */
+.hero h1 .fit { display: block; width: max-content; max-width: 100%; white-space: nowrap; }
+/* Topic picker */
+.pick { padding-block: 64px; background: var(--teal-tint); }
+.pick h2 { text-align: center; }
+.pick-btns { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; max-width: 760px; margin: 24px auto 0; }
+.pick-btns button { min-height: 58px; padding: 10px 14px; border: 2px solid var(--teal); border-radius: 14px; background: #fff; font: 700 1.08rem/1.3 var(--display); color: var(--teal-deep); cursor: pointer; }
+.pick-btns button[aria-pressed="true"] { background: var(--teal); color: #fff; }
+.pick-btns button[data-topic="sab"] { border-color: var(--orange); }
+.pick-out { display: grid; gap: 16px; justify-items: center; max-width: 760px; margin: 22px auto 0; padding: 20px 22px; border-radius: 18px; background: #fff; }
+.pick-hint, .pick-none { color: var(--muted); text-align: center; }
+.pick-list { justify-self: stretch; }
+/* Phone: WhatsApp button stays at the bottom */
+.stick { display: none; }
+@media (max-width: 600px) {
+  .pick-btns { grid-template-columns: 1fr 1fr; }
+  .stick:not([hidden]) { position: fixed; inset: auto 0 0 0; z-index: 20; display: block; padding: 10px 14px calc(10px + env(safe-area-inset-bottom)); background: rgb(255 255 255 / .95); box-shadow: 0 -6px 20px -10px rgb(0 0 0 / .35); }
+  .stick .btn { width: 100%; }
+  body { padding-bottom: 76px; }
+}
 
 .lines-band { position: relative; overflow: hidden; background: var(--teal-deep); color: #fff; border-top: 4px solid var(--orange); }
 .lines-band::before, .lines-band::after { content: "“"; position: absolute; top: -.18em; left: max(12px, calc(50% - 560px)); font: 700 13rem/1 Georgia, serif; color: #fff; opacity: .06; pointer-events: none; }
@@ -247,7 +268,7 @@ footer { background: var(--teal-deep); color: #fff; }
 .al-src { margin-top: 4px; font-size: 1rem; color: var(--muted); }
 .al.over { opacity: .6; }
 
-@media (min-width: 901px) { .slides ~ h1 { font-size: clamp(2.2rem, 1.4rem + 2vw, 3rem); } .slides { aspect-ratio: 2 / 1; } .hero-in:has(.slides) { padding-top: 44px; } }
+@media (min-width: 901px) { .slides ~ h1 { font-size: clamp(2rem, 1.2rem + 1.6vw, 2.5rem); } .slides { aspect-ratio: 2 / 1; } .hero-in:has(.slides) { padding-top: 44px; } }
 @media (max-width: 900px) {
   .nav { display: none; }
   .langs { margin-left: auto; }
@@ -293,3 +314,5 @@ footer { background: var(--teal-deep); color: #fff; }
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+h1, h2 { font-weight: 800; }
+.pick-list .al:first-child { border-top: 0; padding-top: 0; }
