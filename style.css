@@ -339,3 +339,15 @@ h1, h2 { font-weight: 800; }
 }
 
 .about-sec { background: var(--sec-tint); }
+
+/* Terms and privacy page */
+.terms-doc { max-width: 820px; padding-block: 36px 72px; }
+.terms-doc .upd { color: var(--muted); font-size: 1rem; }
+.terms-lead { margin-top: 10px; padding: 16px 18px; border-radius: 14px; background: var(--teal-tint); font-weight: 600; }
+.terms-list { margin: 26px 0 0; padding-left: 1.4em; display: grid; gap: 22px; }
+.terms-list li::marker { font: 700 1.1rem var(--display); color: var(--teal); }
+.terms-list h2 { font-size: 1.25rem; color: var(--teal-deep); }
+.terms-list p { margin-top: 6px; }
+.terms-note { display: block; margin-top: 2px; font-size: .92rem; opacity: .9; }
+.terms-note a, .legal a { color: inherit; }
+.consent a { color: var(--teal); font-weight: 600; }
