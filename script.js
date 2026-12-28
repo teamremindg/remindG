@@ -83,7 +83,10 @@ const TEXT = {
     r3: "Stop any time: just send STOP.",
     footH: "Don't miss the next deadline.",
     waL: "WhatsApp number", mailL: "Email",
-    legal: "RemindG is a citizen initiative, not a government website."
+    legal: "RemindG is a citizen initiative, not a government website.",
+    termsA: "Terms and Privacy Policy", termsH: "Terms and Privacy Policy",
+    fTerms: "I also accept RemindG's", fTerms2: ".",
+    waTerms: "By sending the message you accept our", waTerms2: "."
   },
   pa: {
     title: "RemindG | ਸਰਕਾਰੀ ਜਾਣਕਾਰੀ, ਸੌਖੀ ਭਾਸ਼ਾ, ਸਹੀ ਸਮੇਂ 'ਤੇ",
@@ -154,7 +157,10 @@ const TEXT = {
     r3: "ਕਦੇ ਵੀ ਬੰਦ ਕਰੋ: STOP ਲਿਖ ਕੇ ਭੇਜੋ।",
     footH: "ਅਗਲੀ ਆਖ਼ਰੀ ਤਾਰੀਖ਼ ਨਾ ਖੁੰਝੇ।",
     waL: "WhatsApp ਨੰਬਰ", mailL: "ਈਮੇਲ",
-    legal: "RemindG ਇੱਕ ਨਾਗਰਿਕ ਪਹਿਲ ਹੈ, ਸਰਕਾਰੀ ਵੈੱਬਸਾਈਟ ਨਹੀਂ।"
+    legal: "RemindG ਇੱਕ ਨਾਗਰਿਕ ਪਹਿਲ ਹੈ, ਸਰਕਾਰੀ ਵੈੱਬਸਾਈਟ ਨਹੀਂ।",
+    termsA: "ਸ਼ਰਤਾਂ ਅਤੇ ਨਿੱਜਤਾ ਨੀਤੀ", termsH: "ਸ਼ਰਤਾਂ ਅਤੇ ਨਿੱਜਤਾ ਨੀਤੀ",
+    fTerms: "ਮੈਂ RemindG ਦੀਆਂ", fTerms2: " ਵੀ ਮੰਨਦਾ/ਮੰਨਦੀ ਹਾਂ।",
+    waTerms: "ਸੁਨੇਹਾ ਭੇਜ ਕੇ ਤੁਸੀਂ ਸਾਡੀਆਂ", waTerms2: " ਮੰਨਦੇ ਹੋ।"
   }
 };
 
@@ -236,6 +242,8 @@ function setLang(lang) {
   const t = TEXT[lang], d = DAYS[lang];
   document.documentElement.lang = lang;
   document.title = t.title;
+  /* pages written out in each language (terms.html): show the one for this language */
+  $$("[data-doc]").forEach(d => { d.hidden = d.dataset.doc !== lang; if (!d.hidden && d.dataset.title) document.title = d.dataset.title; });
   $$("[data-i]").forEach(el => { el.textContent = t[el.dataset.i]; });
   $$("[data-lang]").forEach(b => b.setAttribute("aria-pressed", b.dataset.lang === lang));
 
