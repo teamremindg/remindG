@@ -97,6 +97,20 @@ const ALERTS = [
       hi: "घरेलू कनेक्शन। तारीख़ 29 दिसंबर से बढ़कर 11 फ़रवरी।",
       pa: "ਘਰੇਲੂ ਕੁਨੈਕਸ਼ਨ। ਤਾਰੀਖ਼ 29 ਦਸੰਬਰ ਤੋਂ ਵਧ ਕੇ 11 ਫ਼ਰਵਰੀ।",
       en: "Domestic connections. Date extended from 29 Dec to 11 Feb."
+    },
+    more: {
+      hi: ["किसके लिए: घरेलू बिजली कनेक्शन वाले, जिनका पुराना बिल बाकी है।",
+           "क्या मिलेगा: बकाये पर लगा पूरा लेट सरचार्ज और ब्याज़ माफ़। सिर्फ़ मूल रक़म भरनी होगी।",
+           "क्या करें: अपने नज़दीकी PSPCL दफ़्तर से OTS के बारे में पूछें और आख़िरी तारीख़ से पहले बकाया भरें।",
+           "तारीख़: पहले 29 दिसंबर 2026 थी। PSPCL के सर्कुलर 42/2026 से बढ़कर 11 फ़रवरी 2027 हो गई।"],
+      pa: ["ਕਿਸ ਲਈ: ਘਰੇਲੂ ਬਿਜਲੀ ਕੁਨੈਕਸ਼ਨ ਵਾਲੇ, ਜਿਨ੍ਹਾਂ ਦਾ ਪੁਰਾਣਾ ਬਿੱਲ ਬਕਾਇਆ ਹੈ।",
+           "ਕੀ ਮਿਲੇਗਾ: ਬਕਾਏ 'ਤੇ ਲੱਗਿਆ ਪੂਰਾ ਲੇਟ ਸਰਚਾਰਜ ਅਤੇ ਵਿਆਜ ਮੁਆਫ਼। ਸਿਰਫ਼ ਮੂਲ ਰਕਮ ਭਰਨੀ ਪਵੇਗੀ।",
+           "ਕੀ ਕਰੀਏ: ਆਪਣੇ ਨੇੜਲੇ PSPCL ਦਫ਼ਤਰ ਤੋਂ OTS ਬਾਰੇ ਪੁੱਛੋ ਅਤੇ ਆਖ਼ਰੀ ਤਾਰੀਖ਼ ਤੋਂ ਪਹਿਲਾਂ ਬਕਾਇਆ ਭਰੋ।",
+           "ਤਾਰੀਖ਼: ਪਹਿਲਾਂ 29 ਦਸੰਬਰ 2026 ਸੀ। PSPCL ਦੇ ਸਰਕੂਲਰ 42/2026 ਨਾਲ ਵਧ ਕੇ 11 ਫ਼ਰਵਰੀ 2027 ਹੋ ਗਈ।"],
+      en: ["Who it is for: domestic electricity connections with old unpaid bills.",
+           "What you get: the full late surcharge and interest on the dues is waived. Only the principal has to be paid.",
+           "What to do: ask your nearest PSPCL office about the OTS and pay the dues before the last date.",
+           "Date: it was 29 December 2026. PSPCL circular 42/2026 extended it to 11 February 2027."]
     }
   },
   {
