@@ -17,7 +17,10 @@ const TEXT = {
   en: {
     title: "RemindG | Government updates, in plain language, on time",
     skip: "Skip to content",
-    nav1: "About us", nav2: "Topics", nav3: "All alerts",
+    nav1: "About us", nav2: "Topics", nav3: "All alerts", navS: "Services", navHome: "Home",
+    svH: "Our services", svLive: "Live", svSoon: "Coming soon", svMore: "See all services →", aboutMore: "Read more about us →",
+    sv1: "Government dates and schemes on the topics you choose, on WhatsApp.", sv2: "Have a question? Send MADAD on WhatsApp.",
+    sv3: "Human help with eligibility, documents and applications.", sv4: "Your application status and a reminder of the next step.",
     h1: "Govt schemes & last dates,|alerts & reminders in plain language,|on your WhatsApp, before it's too late",
     lead: "Free for a full year for the first 500 people. Only the topics you choose.",
     join: "Get free alerts on WhatsApp", joinNote: "WhatsApp opens with the message already typed. Just press Send.",
@@ -91,7 +94,10 @@ const TEXT = {
   pa: {
     title: "RemindG | ਸਰਕਾਰੀ ਜਾਣਕਾਰੀ, ਸੌਖੀ ਭਾਸ਼ਾ, ਸਹੀ ਸਮੇਂ 'ਤੇ",
     skip: "ਸਿੱਧਾ ਜਾਣਕਾਰੀ 'ਤੇ ਜਾਓ",
-    nav1: "ਸਾਡੇ ਬਾਰੇ", nav2: "ਵਿਸ਼ੇ", nav3: "ਸਾਰੇ ਅਲਰਟ",
+    nav1: "ਸਾਡੇ ਬਾਰੇ", nav2: "ਵਿਸ਼ੇ", nav3: "ਸਾਰੇ ਅਲਰਟ", navS: "ਸੇਵਾਵਾਂ", navHome: "ਹੋਮ",
+    svH: "ਸਾਡੀਆਂ ਸੇਵਾਵਾਂ", svLive: "ਚਾਲੂ", svSoon: "ਜਲਦੀ", svMore: "ਸਾਰੀਆਂ ਸੇਵਾਵਾਂ ਵੇਖੋ →", aboutMore: "ਸਾਡੇ ਬਾਰੇ ਪੂਰਾ ਪੜ੍ਹੋ →",
+    sv1: "ਤੁਹਾਡੇ ਚੁਣੇ ਹੋਏ ਵਿਸ਼ਿਆਂ ਦੀਆਂ ਸਰਕਾਰੀ ਤਾਰੀਖ਼ਾਂ ਅਤੇ ਯੋਜਨਾਵਾਂ, WhatsApp 'ਤੇ।", sv2: "ਸਵਾਲ ਹੋਵੇ ਤਾਂ WhatsApp 'ਤੇ MADAD ਲਿਖ ਕੇ ਪੁੱਛੋ।",
+    sv3: "ਯੋਗਤਾ, ਕਾਗ਼ਜ਼ ਅਤੇ ਅਰਜ਼ੀ ਭਰਨ ਵਿੱਚ ਇਨਸਾਨੀ ਮਦਦ।", sv4: "ਅਰਜ਼ੀ ਦੀ ਸਥਿਤੀ ਅਤੇ ਅਗਲੇ ਕਦਮ ਦੀ ਯਾਦ।",
     h1: "ਸਰਕਾਰੀ ਯੋਜਨਾਵਾਂ ਤੇ ਆਖ਼ਰੀ ਤਾਰੀਖ਼ਾਂ,|ਸੌਖੀ ਭਾਸ਼ਾ ਵਿੱਚ ਅਲਰਟ ਤੇ ਰਿਮਾਈਂਡਰ,|ਤੁਹਾਡੇ WhatsApp 'ਤੇ, ਦੇਰ ਹੋਣ ਤੋਂ ਪਹਿਲਾਂ",
     lead: "ਪਹਿਲੇ 500 ਲੋਕਾਂ ਲਈ ਇੱਕ ਸਾਲ ਬਿਲਕੁਲ ਮੁਫ਼ਤ। ਸਿਰਫ਼ ਤੁਹਾਡੇ ਚੁਣੇ ਹੋਏ ਵਿਸ਼ਿਆਂ ਦੀ ਜਾਣਕਾਰੀ।",
     join: "WhatsApp 'ਤੇ ਮੁਫ਼ਤ ਅਲਰਟ ਪਾਓ", joinNote: "WhatsApp ਖੁੱਲ੍ਹੇਗਾ, ਸੁਨੇਹਾ ਪਹਿਲਾਂ ਤੋਂ ਲਿਖਿਆ ਹੋਵੇਗਾ। ਬੱਸ Send ਦਬਾਓ।",
@@ -244,6 +250,8 @@ function setLang(lang) {
   document.title = t.title;
   /* pages written out in each language (terms.html): show the one for this language */
   $$("[data-doc]").forEach(d => { d.hidden = d.dataset.doc !== lang; if (!d.hidden && d.dataset.title) document.title = d.dataset.title; });
+  const mainEl = document.querySelector("main[data-title-hi]");
+  if (mainEl) document.title = mainEl.dataset["title" + lang[0].toUpperCase() + lang[1]];
   $$("[data-i]").forEach(el => { el.textContent = t[el.dataset.i]; });
   $$("[data-lang]").forEach(b => b.setAttribute("aria-pressed", b.dataset.lang === lang));
 
@@ -271,7 +279,10 @@ function setLang(lang) {
   const radio = document.querySelector(`#signup input[name=lang][value=${lang}]`);
   if (radio) radio.checked = true;
 
+  /* buttons that open WhatsApp with their own message (services, topics) */
+  $$("[data-wa-text]").forEach(a => { a.href = `https://wa.me/${CONFIG.whatsapp}?text=` + encodeURIComponent(a.dataset.waText); a.target = "_blank"; a.rel = "noopener"; });
   renderAlerts(lang);
+  renderDetail(lang);
   renderShops(lang);
   renderSlideAlert(lang);
   renderPick(lang);
@@ -292,8 +303,7 @@ function alertItem(a, lang, full) {
   tag.textContent = over ? TEXT[lang].closed : TAGS[lang][a.tag];
   const h = document.createElement(full ? "h2" : "h3");
   const link = document.createElement("a");
-  link.href = full ? a.url : "alerts.html#" + a.id;
-  if (full) { link.target = "_blank"; link.rel = "noopener"; }
+  link.href = "alert.html?id=" + a.id;
   link.textContent = a.title[lang];
   h.append(link);
   const meta = document.createElement("p");
@@ -319,6 +329,46 @@ function alertItem(a, lang, full) {
     li.append(p, meta, src);
   } else li.append(meta);
   return li;
+}
+
+/* alert.html?id=R-003: one alert with its details. Optional field in alerts.js:
+     more: { hi: ["paragraph", ...], pa: [...], en: [...] } */
+const DETAIL = {
+  hi: { all: "← सभी अलर्ट", sent: "हमने भेजा", src: "सरकारी सूचना", check: "आवेदन करने या पैसे भरने से पहले सरकारी लिंक ज़रूर देखें। तारीख़ बदले तो हम बताने की कोशिश करेंगे।", none: "यह अलर्ट नहीं मिला।" },
+  pa: { all: "← ਸਾਰੇ ਅਲਰਟ", sent: "ਅਸੀਂ ਭੇਜਿਆ", src: "ਸਰਕਾਰੀ ਸੂਚਨਾ", check: "ਅਰਜ਼ੀ ਦੇਣ ਜਾਂ ਪੈਸੇ ਭਰਨ ਤੋਂ ਪਹਿਲਾਂ ਸਰਕਾਰੀ ਲਿੰਕ ਜ਼ਰੂਰ ਵੇਖੋ। ਤਾਰੀਖ਼ ਬਦਲੇ ਤਾਂ ਅਸੀਂ ਦੱਸਣ ਦੀ ਕੋਸ਼ਿਸ਼ ਕਰਾਂਗੇ।", none: "ਇਹ ਅਲਰਟ ਨਹੀਂ ਮਿਲਿਆ।" },
+  en: { all: "← All alerts", sent: "We sent it on", src: "Official notice", check: "Please check the official link before you apply or pay. If the date changes, we will try to tell you.", none: "This alert was not found." }
+};
+function renderDetail(lang) {
+  const box = document.getElementById("detail");
+  if (!box || typeof ALERTS === "undefined") return;
+  const D = DETAIL[lang], id = new URLSearchParams(location.search).get("id");
+  const a = ALERTS.find(x => x.id === id && !x.hide);
+  document.getElementById("dAll").textContent = D.all;
+  if (!a) { document.getElementById("dTitle").textContent = D.none; return; }
+  const n = a.date ? daysTo(a.date) : null, over = n !== null && n < 0;
+  const tag = document.getElementById("dTag");
+  tag.className = "tag tag-" + a.tag; tag.textContent = over ? TEXT[lang].closed : TAGS[lang][a.tag];
+  document.getElementById("dTitle").textContent = a.title[lang];
+  document.getElementById("dLine").textContent = a.line[lang];
+  document.title = "RemindG | " + a.title[lang];
+  const meta = document.getElementById("dMeta"), rows = [];
+  if (a.date) {
+    const d = DAYS[lang];
+    rows.push([LAST[lang], fmtDate(a.date, lang), n > 0 ? `${n} ${d.left(n)}` : n === 0 ? d.today : d.over]);
+  }
+  rows.push([D.sent, fmtDate(a.sent, lang), ""]);
+  meta.replaceChildren(...rows.map(([k, v, x]) => {
+    const p = document.createElement("p"), b = document.createElement("b");
+    b.textContent = v; p.append(k + ": ", b);
+    if (x) { const s = document.createElement("span"); s.className = "left"; s.textContent = x; p.append(" ", s); }
+    return p;
+  }));
+  const body = document.getElementById("dBody");
+  body.replaceChildren(...((a.more && a.more[lang]) || []).map(t => { const p = document.createElement("p"); p.textContent = t; return p; }));
+  const src = document.getElementById("dSrc"), l = document.createElement("a");
+  l.href = a.url; l.target = "_blank"; l.rel = "noopener"; l.textContent = a.site;
+  src.replaceChildren(D.src + ": ", l);
+  document.getElementById("dCheck").textContent = D.check;
 }
 
 function renderAlerts(lang) {
@@ -623,6 +673,7 @@ if (/^\d{2}$/.test(params.get("s") ?? "")) {
   try { if (!sessionStorage.getItem("qrSeen")) { sessionStorage.setItem("qrSeen", "1"); gcQueue.push(`qr-${shop}-${params.get("lang") || "x"}`); } } catch {}
 }
 $$("[data-join]").forEach(a => a.addEventListener("click", () => track(firstLine ? `tap-whatsapp-line-${firstLine}` : "tap-whatsapp")));
+$$("[data-wa-text]").forEach(a => a.addEventListener("click", () => track("tap-service-" + a.dataset.svc)));
 const tapNames = { ".form-link": "tap-formlink", "#share": "tap-share", ".channel a": "tap-channel", ".all-link": "tap-all-alerts", ".shop-list a": "tap-shop-map" };
 document.addEventListener("click", e => {
   for (const [sel, name] of Object.entries(tapNames)) if (e.target.closest(sel)) track(name);

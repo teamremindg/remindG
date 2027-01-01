@@ -56,8 +56,9 @@
       <img src="assets/logo-wordmark.svg" alt="" width="111" height="24">
     </a>
     <nav class="nav" aria-label="RemindG">
-      <a href="#about" data-i="nav1">हमारे बारे में</a>
-      <a href="#topics" data-i="nav2">विषय</a>
+      <a href="services.html" data-i="navS">सेवाएँ</a>
+      <a href="topics.html" data-i="nav2">विषय</a>
+      <a href="about.html" data-i="nav1">हमारे बारे में</a>
       <a href="alerts.html" data-i="nav3">सभी अलर्ट</a>
     </nav>
     <div class="langs" role="group" aria-label="Language / भाषा / ਭਾਸ਼ਾ">
@@ -138,25 +139,23 @@
     </div>
   </section>
 
-  <section class="wrap do">
-    <h2 data-i="doH">आपको क्या मिलेगा</h2>
+  <section class="wrap do svc-teaser">
+    <h2 data-i="svH">हमारी सेवाएँ</h2>
     <ul class="cards">
-      <li><svg class="ic big" aria-hidden="true"><use href="#i-doc"/></svg><h3 data-i="d1t">आपके काम के अलर्ट</h3><p data-i="d1">योजनाएँ, दस्तावेज़, वोटर सूची और दूसरी ज़रूरी सरकारी सूचनाएँ।</p></li>
-      <li class="hot"><svg class="ic big" aria-hidden="true"><use href="#i-clock"/></svg><h3 data-i="d2t">तारीख़ से पहले चेतावनी</h3><p data-i="d2">“इतने दिन बाकी” के साथ याद दिलाते हैं, ताकि तारीख़ न छूटे।</p></li>
-      <li><svg class="ic big" aria-hidden="true"><use href="#i-form"/></svg><h3 data-i="d4t">पाँच सवाल, सीधे जवाब</h3><p data-i="d4">क्या नया है, किसके लिए, क्या करना है, आख़िरी तारीख़ और सरकारी लिंक।</p></li>
-      <li><svg class="ic big" aria-hidden="true"><use href="#i-lang"/></svg><h3 data-i="d3t">तीन भाषाएँ, आसान शब्दों में</h3><p data-i="d3">हिंदी, ਪੰਜਾਬੀ और English में, बिना सरकारी उलझन के।</p></li>
+      <li><svg class="ic big" aria-hidden="true"><use href="#i-alert"/></svg><span class="state live" data-i="svLive">चालू</span><h3>RemindG Alerts</h3><p data-i="sv1">आपके चुने हुए विषयों की सरकारी तारीख़ें और योजनाएँ, WhatsApp पर।</p></li>
+      <li><svg class="ic big" aria-hidden="true"><use href="#i-chat"/></svg><span class="state live" data-i="svLive">चालू</span><h3>RemindG Help</h3><p data-i="sv2">सवाल हो तो WhatsApp पर MADAD लिखकर पूछें।</p></li>
+      <li><svg class="ic big" aria-hidden="true"><use href="#i-form"/></svg><span class="state soon" data-i="svSoon">जल्द</span><h3>RemindG Assist</h3><p data-i="sv3">योग्यता, काग़ज़ और आवेदन भरने में इंसानी मदद।</p></li>
+      <li><svg class="ic big" aria-hidden="true"><use href="#i-clock"/></svg><span class="state soon" data-i="svSoon">जल्द</span><h3>RemindG Track</h3><p data-i="sv4">आवेदन की स्थिति और अगले कदम की याद।</p></li>
     </ul>
     <div class="share">
-      <p data-i="shareT">काम की लगी? परिवार और पड़ोसियों को आगे भेजें।</p>
+      <a class="more-link" href="services.html" data-i="svMore">सभी सेवाएँ देखें →</a>
       <a class="btn btn-teal" id="share" href="https://wa.me/?text=https%3A%2F%2Fremindg.com" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-share"/></svg><span data-i="share">WhatsApp पर आगे भेजें</span></a>
     </div>
   </section>
 
   <section class="about-sec" id="about">
-  <div class="about wrap">
-    <div>
-      <h2 data-i="aboutH">हम कौन हैं</h2>
-      <p class="motto" data-i="motto">देश भर के नागरिकों तक पूरी जागरूकता, भरोसेमंद अलर्ट और समय पर सहायता पहुँचाना।</p>
+  <div class="wrap about-strip">
+    <h2 data-i="aboutH">हम कौन हैं</h2>
       <figure class="founder">
         <img src="assets/team/founder.webp" width="560" height="560" alt="" loading="lazy">
         <figcaption>
@@ -165,12 +164,7 @@
           <small><span data-i="frole">RemindG की शुरुआत करने वाले</span>, <span data-i="fcity">मोहाली</span></small>
         </figcaption>
       </figure>
-    </div>
-    <div class="about-body">
-      <p data-i="about1">RemindG एक नागरिक पहल है। हमारा मक़सद सीधा है: किसी योजना, नए नियम, सर्वे या आवेदन की आख़िरी तारीख़ सिर्फ़ इसलिए न छूटे कि आपको पता नहीं चला।</p>
-      <p data-i="about2">आप अपने काम के विषय चुनते हैं। हम सरकारी स्रोत देखते हैं, बात को आसान भाषा में लिखते हैं और समय रहते आपको बताते हैं।</p>
-      <p class="scope"><svg class="ic" aria-hidden="true"><use href="#i-pin"/></svg><span data-i="scope">अभी केंद्र सरकार और पंजाब सरकार की जानकारी, आपके इलाक़े की घोषणाओं के साथ। आगे दूसरे राज्य भी जुड़ेंगे।</span></p>
-    </div>
+    <a class="more-link" href="about.html" data-i="aboutMore">हमारे बारे में पूरा पढ़ें →</a>
   </div>
   </section>
 
@@ -213,37 +207,7 @@
     </div>
   </section>
 
-  <section class="topics" id="topics">
-    <div class="wrap">
-      <h2 data-i="topH">किन विषयों पर जानकारी मिलेगी</h2>
-      <ul class="topic-list">
-        <li><svg class="ic" aria-hidden="true"><use href="#i-rupee"/></svg><span data-i="t1">सरकारी योजनाएँ, सब्सिडी और पेंशन</span></li>
-        <li><svg class="ic" aria-hidden="true"><use href="#i-id"/></svg><span data-i="t2">आधार, PAN, राशन कार्ड और दूसरे दस्तावेज़</span></li>
-        <li><svg class="ic" aria-hidden="true"><use href="#i-vote"/></svg><span data-i="t3">वोटर सूची और चुनाव से जुड़े काम</span></li>
-        <li><svg class="ic" aria-hidden="true"><use href="#i-people"/></svg><span data-i="t4">जनगणना और SIR</span></li>
-        <li><svg class="ic" aria-hidden="true"><use href="#i-form"/></svg><span data-i="t5">सरकारी आवेदन और उनकी आख़िरी तारीख़</span></li>
-        <li><svg class="ic" aria-hidden="true"><use href="#i-rule"/></svg><span data-i="t6">नए सरकारी नियम और आदेश</span></li>
-        <li><svg class="ic" aria-hidden="true"><use href="#i-hand"/></svg><span data-i="t7">नागरिक अधिकार और सरकारी सेवाएँ</span></li>
-        <li><svg class="ic" aria-hidden="true"><use href="#i-pin"/></svg><span data-i="t8">स्थानीय प्रशासन की घोषणाएँ</span></li>
-        <li><svg class="ic" aria-hidden="true"><use href="#i-news"/></svg><span data-i="t9">दूसरे ज़रूरी और ताज़ा विषय</span></li>
-      </ul>
-    </div>
-  </section>
 
-  <section class="wrap trust">
-    <h2 data-i="trustH">भरोसा क्यों करें</h2>
-    <ul>
-      <li><svg class="ic big" aria-hidden="true"><use href="#i-shield"/></svg><p data-i="r1">सिर्फ़ सरकारी स्रोत से जानकारी, हर रिपोर्ट में लिंक।</p></li>
-      <li><svg class="ic big" aria-hidden="true"><use href="#i-lock"/></svg><p data-i="r2">आपका नंबर किसी को नहीं दिया जाता।</p></li>
-      <li><svg class="ic big" aria-hidden="true"><use href="#i-stop"/></svg><p data-i="r3">कभी भी बंद करें: STOP लिखकर भेजें।</p></li>
-    </ul>
-  </section>
-
-  <section class="wrap shops" id="shops" hidden>
-    <h2 data-i="shopH">हमारी साथी दुकानें</h2>
-    <p class="shops-lead" data-i="shopLead">इन दुकानों पर RemindG का QR मिलता है। ये दुकानें मुफ़्त में लोगों तक सही जानकारी पहुँचाने में हमारी मदद करती हैं।</p>
-    <ul class="shop-list" id="shopList"></ul>
-  </section>
 </main>
 <div class="stick" id="stick" hidden><a class="btn btn-orange" data-join href="#join"><svg class="ic ic-wa" aria-hidden="true"><use href="#i-wa"/></svg><span data-i="join">WhatsApp पर मुफ़्त अलर्ट पाएँ</span></a></div>
 
@@ -260,6 +224,9 @@
     </div>
     <img class="seal" src="assets/logo-full.svg" alt="RemindG" width="210" height="211" loading="lazy">
   </div>
+  <nav class="wrap foot-nav" aria-label="RemindG">
+    <a href="index.html" data-i="navHome">होम</a><a href="services.html" data-i="navS">सेवाएँ</a><a href="topics.html" data-i="nav2">विषय</a><a href="about.html" data-i="nav1">हमारे बारे में</a><a href="alerts.html" data-i="nav3">सभी अलर्ट</a><a href="terms.html" data-i="termsA">शर्तें और निजता नीति</a>
+  </nav>
   <div class="wrap legal">
     <p data-i="legal">RemindG एक नागरिक पहल है, सरकारी वेबसाइट नहीं।</p>
     <p><a href="terms.html" data-i="termsA">शर्तें और निजता नीति</a> · © 2026 RemindG · remindg.com</p>
