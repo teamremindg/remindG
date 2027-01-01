@@ -58,8 +58,8 @@ const ALERTS = [
     }
   },
   {
-    id: "R-007", topic: "kagaz", tag: "chetavani", sent: "2026-12-25", date: "2026-12-31",
-    url: "https://uidai.gov.in/en/announcements", site: "uidai.gov.in",
+    id: "R-007", topic: "kagaz", tag: "badhi", sent: "2026-12-25", date: "2027-12-31",
+    url: "https://www.pib.gov.in/PressReleseDetailm.aspx?PRID=2357751&reg=48&lang=2", site: "pib.gov.in",
     title: {
       hi: "आधार ऐप से ईमेल अपडेट मुफ़्त",
       pa: "ਆਧਾਰ ਐਪ ਤੋਂ ਈਮੇਲ ਅੱਪਡੇਟ ਮੁਫ਼ਤ",
@@ -72,8 +72,8 @@ const ALERTS = [
     }
   },
   {
-    id: "R-006", topic: "paisa", tag: "chetavani", sent: "2026-12-25", date: "2026-12-31",
-    url: "https://www.incometax.gov.in", site: "incometax.gov.in",
+    id: "R-006", topic: "paisa", tag: "badhi", sent: "2026-12-25", date: "2027-01-31",
+    url: "https://egazette.gov.in/WriteReadData/2026/279178.pdf", site: "egazette.gov.in",
     title: {
       hi: "FAST-DS 2026: विदेशी संपत्ति की घोषणा (Form-1)",
       pa: "FAST-DS 2026: ਵਿਦੇਸ਼ੀ ਜਾਇਦਾਦ ਦਾ ਐਲਾਨ (Form-1)",
