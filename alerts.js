@@ -12,7 +12,7 @@
    Alerts whose date has passed leave the home page by themselves and
    show as "closed" on alerts.html.
    --------------------------------------------------------------- */
-const ALERTS_UPDATED = "2026-12-31";
+const ALERTS_UPDATED = "2027-01-01";
 
 const ALERTS = [
   {
