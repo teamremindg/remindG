@@ -482,3 +482,22 @@ body:has(#all) .page-head .lead { margin-top: 6px; }
   .all-list .al-strip { gap: 6px; padding: 12px 14px; }
   .all-list .al-strip .al-meta { flex-direction: row; flex-wrap: wrap; gap: 2px 10px; }
 }
+
+/* colours: 5 light tints in turn, so neighbours differ across and down the grid */
+.all-list .al:has(.al-strip):nth-child(5n+1) { --tile: #e3f1ee; --tile-deep: #037160; }
+.all-list .al:has(.al-strip):nth-child(5n+2) { --tile: #fff0e3; --tile-deep: #c25400; }
+.all-list .al:has(.al-strip):nth-child(5n+3) { --tile: #fdf5d6; --tile-deep: #9a7400; }
+.all-list .al:has(.al-strip):nth-child(5n+4) { --tile: #e6f0fa; --tile-deep: #2c5f93; }
+.all-list .al:has(.al-strip):nth-child(5n+5) { --tile: #efeaf8; --tile-deep: #5e4b96; }
+.all-list .al:has(.al-strip) { background: var(--tile); border-color: color-mix(in srgb, var(--tile-deep) 22%, transparent); border-top: 4px solid var(--tile-deep); }
+.all-list .al.hot:has(.al-strip) { border-top-color: var(--orange); }
+.all-list .al:has(.al-strip) .al-more { background: #fff; color: var(--tile-deep); }
+.all-list .al.over:has(.al-strip) { background: #f1f1f1; border-top-color: #aaa; }
+.card-dlg { --tile: #e3f1ee; --tile-deep: #037160; background: var(--tile); border-top: 6px solid var(--tile-deep); }
+.card-dlg .dlg-top { background: var(--tile); border-bottom-color: color-mix(in srgb, var(--tile-deep) 25%, transparent); }
+.card-dlg .rcard { background: transparent; }
+.card-dlg .rc-sec { padding: 12px 14px; border-radius: 12px; background: #fff; }
+.card-dlg .rc-sec h3, .card-dlg .rc-how h4 { color: var(--tile-deep); }
+.card-dlg .dlg-x { background: #fff; color: var(--tile-deep); }
+.card-dlg .rc-how { padding: 12px 14px; border: 0; border-radius: 12px; background: rgb(255 255 255 / .6); }
+.all-list .al:has(.al-strip) .tag:not(.tag-last):not(.tag-chetavani), .card-dlg .tag:not(.tag-last):not(.tag-chetavani) { background: #fff; color: var(--tile-deep); }

@@ -365,6 +365,8 @@ function openCard(a, lang) {
   top.append(tag, x);
   dlg.replaceChildren(top, reportCard(a, lang));
   dlg.dataset.id = a.id;
+  const li = document.getElementById(a.id), cs = li && getComputedStyle(li);
+  if (cs && cs.getPropertyValue("--tile")) { dlg.style.setProperty("--tile", cs.getPropertyValue("--tile")); dlg.style.setProperty("--tile-deep", cs.getPropertyValue("--tile-deep")); }
   if (!dlg.open) dlg.showModal();
   dlg.scrollTop = 0;
   history.replaceState(null, "", "#" + a.id);
