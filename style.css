@@ -398,3 +398,9 @@ h1, h2 { font-weight: 800; }
   .svc-list, .tgroups, .how-steps { grid-template-columns: 1fr; }
   .svc .btn { align-self: stretch; }
 }
+
+.svc-photo { position: relative; margin-top: 28px; }
+.svc-photo img { display: block; width: 100%; height: auto; aspect-ratio: 12 / 5; object-fit: cover; object-position: 70% 40%; border-radius: 6px 22px 22px 22px; }
+.svc-photo figcaption { position: absolute; right: 36px; bottom: 10px; color: #fff; font-size: .85rem; text-shadow: 0 1px 3px rgb(0 0 0 / .6); }
+.svc-photo + .svc-page { padding-top: 24px; }
+@media (max-width: 600px) { .svc-photo img { aspect-ratio: 4 / 3; object-position: 62% 40%; } .svc-photo figcaption { right: 30px; } }
