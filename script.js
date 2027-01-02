@@ -328,15 +328,8 @@ function alertItem(a, lang, full) {
     more.prepend(CARD[lang].more);
     const t = document.createElement("span"); t.className = "al-t"; t.textContent = a.title[lang];
     btn.append(tag, t, meta, more);
-    const card = reportCard(a, lang);
-    card.hidden = true;
-    btn.addEventListener("click", () => {
-      const open = card.hidden; card.hidden = !open;
-      btn.setAttribute("aria-expanded", open); li.classList.toggle("open", open);
-      if (open) track("card-" + a.id);
-    });
-    li.append(btn, card);
-    if (location.hash === "#" + a.id) { card.hidden = false; btn.setAttribute("aria-expanded", "true"); li.classList.add("open"); }
+    btn.addEventListener("click", () => { openCard(a, lang); track("card-" + a.id); });
+    li.append(btn);
     return li;
   }
   li.append(tag, h);
@@ -353,11 +346,35 @@ function alertItem(a, lang, full) {
   return li;
 }
 
+/* One card at a time, in a pop-up over the page */
+function openCard(a, lang) {
+  let dlg = document.getElementById("cardDlg");
+  if (!dlg) {
+    dlg = document.createElement("dialog"); dlg.id = "cardDlg"; dlg.className = "card-dlg";
+    dlg.addEventListener("click", e => { if (e.target === dlg) dlg.close(); });
+    dlg.addEventListener("close", () => { if (location.hash) history.replaceState(null, "", location.pathname + location.search); });
+    document.body.append(dlg);
+  }
+  const x = document.createElement("button");
+  x.type = "button"; x.className = "dlg-x"; x.setAttribute("aria-label", CARD[lang].close); x.textContent = "×";
+  x.addEventListener("click", () => dlg.close());
+  const top = document.createElement("div"); top.className = "dlg-top";
+  const tag = document.createElement("span"); tag.className = "tag tag-" + tagOf(a);
+  const n = a.date ? daysTo(a.date) : null;
+  tag.textContent = n !== null && n < 0 ? TEXT[lang].closed : TAGS[lang][tagOf(a)];
+  top.append(tag, x);
+  dlg.replaceChildren(top, reportCard(a, lang));
+  dlg.dataset.id = a.id;
+  if (!dlg.open) dlg.showModal();
+  dlg.scrollTop = 0;
+  history.replaceState(null, "", "#" + a.id);
+}
+
 /* The report card: our WhatsApp template, read from the text in reports.js */
 const CARD = {
-  hi: { more: "और", left: n => n === 0 ? "आज आख़िरी दिन" : `${n} दिन बाक़ी`, over: "यह तारीख़ निकल चुकी है।", how: "हमने कैसे जाँचा", page: "इस अलर्ट का लिंक", wa: "WhatsApp पर भेजें", priv: "यह एक निजी जानकारी सेवा है, सरकारी नहीं।" },
-  pa: { more: "ਹੋਰ", left: n => n === 0 ? "ਅੱਜ ਆਖ਼ਰੀ ਦਿਨ" : `${n} ਦਿਨ ਬਾਕੀ`, over: "ਇਹ ਤਾਰੀਖ਼ ਲੰਘ ਚੁੱਕੀ ਹੈ।", how: "ਅਸੀਂ ਕਿਵੇਂ ਜਾਂਚਿਆ", page: "ਇਸ ਅਲਰਟ ਦਾ ਲਿੰਕ", wa: "WhatsApp 'ਤੇ ਭੇਜੋ", priv: "ਇਹ ਇੱਕ ਨਿੱਜੀ ਜਾਣਕਾਰੀ ਸੇਵਾ ਹੈ, ਸਰਕਾਰੀ ਨਹੀਂ।" },
-  en: { more: "More", left: n => n === 0 ? "today is the last day" : `${n} ${n === 1 ? "day" : "days"} left`, over: "This date has passed.", how: "How we checked", page: "Link to this alert", wa: "Send on WhatsApp", priv: "This is a private information service, not a government one." }
+  hi: { close: "बंद करें", more: "और", left: n => n === 0 ? "आज आख़िरी दिन" : `${n} दिन बाक़ी`, over: "यह तारीख़ निकल चुकी है।", how: "हमने कैसे जाँचा", page: "इस अलर्ट का लिंक", wa: "WhatsApp पर भेजें", priv: "यह एक निजी जानकारी सेवा है, सरकारी नहीं।" },
+  pa: { close: "ਬੰਦ ਕਰੋ", more: "ਹੋਰ", left: n => n === 0 ? "ਅੱਜ ਆਖ਼ਰੀ ਦਿਨ" : `${n} ਦਿਨ ਬਾਕੀ`, over: "ਇਹ ਤਾਰੀਖ਼ ਲੰਘ ਚੁੱਕੀ ਹੈ।", how: "ਅਸੀਂ ਕਿਵੇਂ ਜਾਂਚਿਆ", page: "ਇਸ ਅਲਰਟ ਦਾ ਲਿੰਕ", wa: "WhatsApp 'ਤੇ ਭੇਜੋ", priv: "ਇਹ ਇੱਕ ਨਿੱਜੀ ਜਾਣਕਾਰੀ ਸੇਵਾ ਹੈ, ਸਰਕਾਰੀ ਨਹੀਂ।" },
+  en: { close: "Close", more: "More", left: n => n === 0 ? "today is the last day" : `${n} ${n === 1 ? "day" : "days"} left`, over: "This date has passed.", how: "How we checked", page: "Link to this alert", wa: "Send on WhatsApp", priv: "This is a private information service, not a government one." }
 };
 const plain = t => t.replace(/[*_]/g, "").trim();
 function parseReport(text) {
@@ -489,6 +506,10 @@ function renderAlerts(lang) {
   if (all) {
     const list = [...live.filter(open).sort(byNew), ...live.filter(a => !open(a)).sort(byNew)];
     all.replaceChildren(...list.map(a => alertItem(a, lang, true)));
+    const dlg = document.getElementById("cardDlg");
+    const want = dlg && dlg.open ? dlg.dataset.id : location.hash.slice(1);
+    const hit = want && typeof REPORTS !== "undefined" && REPORTS[want] && live.find(a => a.id === want);
+    if (hit) openCard(hit, lang);
   }
 }
 
