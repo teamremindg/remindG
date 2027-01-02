@@ -185,10 +185,12 @@ const $$ = s => [...document.querySelectorAll(s)];
 
 /* Report tags, same as the WhatsApp template */
 const TAGS = {
-  hi: { naya: "नया", update: "अपडेट", badhi: "तारीख़ बढ़ी", chetavani: "चेतावनी" },
-  pa: { naya: "ਨਵਾਂ", update: "ਅੱਪਡੇਟ", badhi: "ਤਾਰੀਖ਼ ਵਧੀ", chetavani: "ਚੇਤਾਵਨੀ" },
-  en: { naya: "New", update: "Update", badhi: "Deadline extended", chetavani: "Last chance" }
+  hi: { naya: "अलर्ट", update: "अपडेट", badhi: "अपडेट", chetavani: "चेतावनी", last: "आख़िरी मौक़ा" },
+  pa: { naya: "ਅਲਰਟ", update: "ਅੱਪਡੇਟ", badhi: "ਅੱਪਡੇਟ", chetavani: "ਚੇਤਾਵਨੀ", last: "ਆਖ਼ਰੀ ਮੌਕਾ" },
+  en: { naya: "Alert", update: "Update", badhi: "Update", chetavani: "Warning", last: "Last chance" }
 };
+/* 3 days or less left = "last chance", whatever the report's tag */
+const tagOf = a => { const n = a.date ? daysTo(a.date) : null; return n !== null && n >= 0 && n <= 3 ? "last" : a.tag; };
 /* The on-site form sends to the same Google Form (so the Sheet keeps working).
    If a question or option in the Google Form changes, change it here too.
    Option text must match the Google Form exactly. */
@@ -299,8 +301,8 @@ function alertItem(a, lang, full) {
   li.className = "al" + (over ? " over" : "") + (a.tag === "chetavani" && !over ? " hot" : "");
   li.id = a.id;
   const tag = document.createElement("span");
-  tag.className = "tag tag-" + a.tag;
-  tag.textContent = over ? TEXT[lang].closed : TAGS[lang][a.tag];
+  tag.className = "tag tag-" + tagOf(a);
+  tag.textContent = over ? TEXT[lang].closed : TAGS[lang][tagOf(a)];
   const h = document.createElement(full ? "h2" : "h3");
   const link = document.createElement("a");
   link.href = "alert.html?id=" + a.id;
@@ -317,6 +319,26 @@ function alertItem(a, lang, full) {
     left.textContent = n > 0 ? `${n} ${d.left(n)}` : n === 0 ? d.today : d.over;
     meta.append(left);
   }
+  if (full && typeof REPORTS !== "undefined" && REPORTS[a.id]) {
+    /* strip: tag, title, date + "more" arrow; a tap opens the report card */
+    const btn = document.createElement("button");
+    btn.type = "button"; btn.className = "al-strip"; btn.setAttribute("aria-expanded", "false");
+    const more = document.createElement("span");
+    more.className = "al-more"; more.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
+    more.prepend(CARD[lang].more);
+    const t = document.createElement("span"); t.className = "al-t"; t.textContent = a.title[lang];
+    btn.append(tag, t, meta, more);
+    const card = reportCard(a, lang);
+    card.hidden = true;
+    btn.addEventListener("click", () => {
+      const open = card.hidden; card.hidden = !open;
+      btn.setAttribute("aria-expanded", open); li.classList.toggle("open", open);
+      if (open) track("card-" + a.id);
+    });
+    li.append(btn, card);
+    if (location.hash === "#" + a.id) { card.hidden = false; btn.setAttribute("aria-expanded", "true"); li.classList.add("open"); }
+    return li;
+  }
   li.append(tag, h);
   if (full) {
     const p = document.createElement("p");
@@ -329,6 +351,78 @@ function alertItem(a, lang, full) {
     li.append(p, meta, src);
   } else li.append(meta);
   return li;
+}
+
+/* The report card: our WhatsApp template, read from the text in reports.js */
+const CARD = {
+  hi: { more: "और", left: n => n === 0 ? "आज आख़िरी दिन" : `${n} दिन बाक़ी`, over: "यह तारीख़ निकल चुकी है।", how: "हमने कैसे जाँचा", page: "इस अलर्ट का लिंक", wa: "WhatsApp पर भेजें", priv: "यह एक निजी जानकारी सेवा है, सरकारी नहीं।" },
+  pa: { more: "ਹੋਰ", left: n => n === 0 ? "ਅੱਜ ਆਖ਼ਰੀ ਦਿਨ" : `${n} ਦਿਨ ਬਾਕੀ`, over: "ਇਹ ਤਾਰੀਖ਼ ਲੰਘ ਚੁੱਕੀ ਹੈ।", how: "ਅਸੀਂ ਕਿਵੇਂ ਜਾਂਚਿਆ", page: "ਇਸ ਅਲਰਟ ਦਾ ਲਿੰਕ", wa: "WhatsApp 'ਤੇ ਭੇਜੋ", priv: "ਇਹ ਇੱਕ ਨਿੱਜੀ ਜਾਣਕਾਰੀ ਸੇਵਾ ਹੈ, ਸਰਕਾਰੀ ਨਹੀਂ।" },
+  en: { more: "More", left: n => n === 0 ? "today is the last day" : `${n} ${n === 1 ? "day" : "days"} left`, over: "This date has passed.", how: "How we checked", page: "Link to this alert", wa: "Send on WhatsApp", priv: "This is a private information service, not a government one." }
+};
+const plain = t => t.replace(/[*_]/g, "").trim();
+function parseReport(text) {
+  const L = text.split("\n"), r = { head: plain(L[1] || ""), secs: [], date: "", link: "", src: [] };
+  let cur = null;
+  for (let i = 2; i < L.length; i++) {
+    const ln = L[i].trim();
+    if (!ln) { cur = null; continue; }
+    if (/^(📌|👥|✅)/u.test(ln)) { cur = { ic: ln.slice(0, 2), h: plain(ln.replace(/^(📌|👥|✅)\s*/u, "")), lines: [] }; r.secs.push(cur); continue; }
+    if (ln.startsWith("⏰")) { r.date = plain(ln.replace("⏰", "").replace(/\s*\(\[X\][^)]*\)/, "")); cur = null; continue; }
+    if (ln.startsWith("🔗")) { r.link = plain(ln.replace("🔗", "")); cur = null; continue; }
+    if (r.link && !cur) { r.src = plain(ln).split("|").map(x => x.trim()); continue; }
+    if (cur) cur.lines.push(plain(ln));
+  }
+  return r;
+}
+function reportCard(a, lang) {
+  const C = CARD[lang], r = parseReport(REPORTS[a.id][lang] || REPORTS[a.id].hi);
+  const el = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt) e.textContent = txt; return e; };
+  const card = el("div", "rcard");
+  const n = a.date ? daysTo(a.date) : null;
+  if (n !== null && n < 0) card.append(el("p", "rc-over", C.over));
+  card.append(el("p", "rc-head", r.head));
+  r.secs.forEach(sec => {
+    const box = el("section", "rc-sec");
+    box.append(el("h3", "", sec.ic + " " + sec.h));
+    let list = null;
+    sec.lines.forEach(t => {
+      const m = t.match(/^(•|\d+\.)\s*(.*)$/u);
+      if (m) {
+        if (!list || list.tagName !== (m[1] === "•" ? "UL" : "OL")) { list = el(m[1] === "•" ? "ul" : "ol"); box.append(list); }
+        list.append(el("li", "", m[2]));
+      } else {
+        list = null;
+        box.append(el("p", /^⚠️/u.test(t) ? "rc-warn" : /^📎/u.test(t) ? "rc-need" : "", t));
+      }
+    });
+    card.append(box);
+  });
+  if (r.date) {
+    const p = el("p", "rc-date", "⏰ " + r.date);
+    if (n !== null && n >= 0) p.append(" ", el("b", "", "(" + C.left(n) + ")"));
+    card.append(p);
+  }
+  if (a.url) {
+    const p = el("p", "rc-link"), l = el("a", "", a.site);
+    l.href = a.url; l.target = "_blank"; l.rel = "noopener";
+    p.append("🔗 " + (r.link.split(":")[0] || TEXT[lang].details) + ": ", l);
+    card.append(p);
+  }
+  if (r.src.length) {
+    const box = el("div", "rc-how");
+    box.append(el("h4", "", C.how));
+    r.src.forEach(t => box.append(el("p", "", t)));
+    card.append(box);
+  }
+  const foot = el("p", "rc-foot");
+  const url = location.origin + "/alerts.html#" + a.id;
+  const wa = el("a", "rc-wa", C.wa);
+  wa.href = "https://wa.me/?text=" + encodeURIComponent(r.head + "\n" + url);
+  wa.target = "_blank"; wa.rel = "noopener";
+  wa.addEventListener("click", () => track("card-share-" + a.id));
+  foot.append(wa);
+  card.append(foot, el("p", "rc-priv", C.priv));
+  return card;
 }
 
 /* alert.html?id=R-003: one alert with its details. Optional field in alerts.js:
@@ -347,7 +441,7 @@ function renderDetail(lang) {
   if (!a) { document.getElementById("dTitle").textContent = D.none; return; }
   const n = a.date ? daysTo(a.date) : null, over = n !== null && n < 0;
   const tag = document.getElementById("dTag");
-  tag.className = "tag tag-" + a.tag; tag.textContent = over ? TEXT[lang].closed : TAGS[lang][a.tag];
+  tag.className = "tag tag-" + tagOf(a); tag.textContent = over ? TEXT[lang].closed : TAGS[lang][tagOf(a)];
   document.getElementById("dTitle").textContent = a.title[lang];
   document.getElementById("dLine").textContent = a.line[lang];
   document.title = "RemindG | " + a.title[lang];
@@ -364,7 +458,8 @@ function renderDetail(lang) {
     return p;
   }));
   const body = document.getElementById("dBody");
-  body.replaceChildren(...((a.more && a.more[lang]) || []).map(t => { const p = document.createElement("p"); p.textContent = t; return p; }));
+  if (typeof REPORTS !== "undefined" && REPORTS[a.id]) body.replaceChildren(reportCard(a, lang));
+  else body.replaceChildren(...((a.more && a.more[lang]) || []).map(t => { const p = document.createElement("p"); p.textContent = t; return p; }));
   const src = document.getElementById("dSrc"), l = document.createElement("a");
   l.href = a.url; l.target = "_blank"; l.rel = "noopener"; l.textContent = a.site;
   src.replaceChildren(D.src + ": ", l);
@@ -429,7 +524,7 @@ function renderSlideAlert(lang) {
   box.hidden = !a;
   if (!a) return;
   const [tag, title, when] = box.children;
-  tag.className = "tag tag-" + a.tag; tag.textContent = TAGS[lang][a.tag];
+  tag.className = "tag tag-" + tagOf(a); tag.textContent = TAGS[lang][tagOf(a)];
   title.textContent = a.title[lang] || a.title.hi;
   when.textContent = a.date ? `${LAST[lang]}: ${fmtDate(a.date, lang)}` : "";
 }
